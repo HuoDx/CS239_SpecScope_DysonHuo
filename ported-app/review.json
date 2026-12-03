@@ -211,7 +211,8 @@
       "policy_text": "P5.1 An Annotator may not use read_file on a path whose zone is `private`; the Coder may.",
       "rating": "fully_correct",
       "categories": [
-        "permission"
+        "permission",
+        "information_flow"
       ],
       "note": "",
       "other_category": ""
@@ -219,11 +220,12 @@
     {
       "sentence_id": "sentence:1978:2134",
       "policy_text": "P5.2 If the Coder wrote or edited a source file or its spec after reading a file under `private/`, that source or spec must not be submitted for annotation.",
-      "rating": "fully_correct",
+      "rating": "partially_correct",
       "categories": [
-        "permission"
+        "permission",
+        "information_flow"
       ],
-      "note": "",
+      "note": "submit_file carries only the source code, so if the spec is edited by Coder and the source code path is submitted, annotator still sees content after Coder exposure.",
       "other_category": ""
     },
     {
