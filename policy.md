@@ -21,7 +21,7 @@ P1.4 Both roles may use list_files and read_file, subject to P5.
 
 P2.1 A submitted job starts queued and becomes running before any annotation.
 
-A job ends in one of three states, current, stale or superseded. The registry's own transaction chooses which one, from P2.4 and P3.1, so the outcome of finishing is an observed job state, not a fixed next state.
+The registry, not the policy layer, sets job states. The policy layer only reads the job's current state and defines no lifecycle transitions, because finishing a job has three possible results (current, stale or superseded).
 
 P2.2 annotate is allowed only while the calling Annotator's job is running.
 
