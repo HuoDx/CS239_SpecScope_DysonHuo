@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "inputHash": "084e554c78bde32cb6ecfb2dce0d8fdadf8b3674bd0d9cbe5ea22a3255e7caca",
+  "outputHash": "61e8d7916741355c33282beccd2b2c3b7b7b1dafd8b1a1f29cb34ec926b22c0a",
+  "cases": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+  ],
+  "limitations": [
+    "The ported application imports policyweave.enforcement at module import time (via policy_port.adapter), but start_app only places APP_DIR on sys.path; if the host does not already expose the framework package on sys.path/PYTHONPATH, importing spec_scope on the ported side raises ImportError and the sample is reported as a non-match rather than a functional failure.",
+    "Scenario timeouts use signal.SIGALRM, so _policyweave_execute must be invoked from the main thread of a POSIX process; from a worker thread signal.signal raises and the 900 s bound on live provider calls is unavailable.",
+    "save_artifacts serializes only the application's own redacted trace and job rows; policy-port refusal records (policy_port.adapter.REFUSALS) and gate decisions are not exported by this harness and depend entirely on the shared runner's capture/export."
+  ],
+  "validation": "Syntax, retained helper definitions and assertions; no execution or semantic equivalence claim."
+}

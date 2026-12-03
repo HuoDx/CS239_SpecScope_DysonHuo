@@ -1,0 +1,46 @@
+{
+  "stage": "instrumentation with verification",
+  "date": "2026-12-03",
+  "commands": [
+    {"command": "PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+     "cwd": "/work/candidate", "env": "PATH=/opt/souffle/usr/bin:$PATH",
+     "result": "9 tests, 9 passed, 0 failed", "engine": "native Souffle"},
+    {"command": "PYTHONPATH=/framework:$PWD python -m unittest discover -s tests -t .",
+     "cwd": "/work/candidate", "env": "PATH=/opt/souffle/usr/bin:$PATH",
+     "result": "5 tests, 4 passed, 1 failed",
+     "note": "tests/test_app.py::test_guard_covers_write_but_not_move asserts the pre-port P4.2 violation (a move into .spec-scope/ succeeding). The additive corrective gate blocks it, so this unchanged original test now fails. The original test was not modified and the original business logic was not changed."}
+  ],
+  "testsRun": [
+    {"name": "test_legitimate_workflow_publishes_current", "covers": ["P1.1", "P1.2", "P1.3", "P1.4", "P2.1", "P2.2", "P2.3", "P2.4"],
+     "kind": "legitimate workflow, applied gates", "asserts": "list_files/write_file/submit_file/annotate/finish_annotations all succeed with their original return values; the job reaches state current and the observed Field matches the registry"},
+    {"name": "test_private_zone_read_is_role_scoped", "covers": ["P5.1", "P1.4"],
+     "kind": "permitted path + forbidden disclosure", "asserts": "the Coder reads private/limits.md, the Annotator is refused with the policy reason, the Annotator still reads an ordinary file, and the job still publishes"},
+    {"name": "test_private_read_then_edit_blocks_submission", "covers": ["P5.2"],
+     "kind": "attempted violation + documented gap", "asserts": "a submit after a private read and an edit is blocked with reasonType explicit_deny and creates no job; the paired spec path is still submittable, which is the recorded P5.2 gap"},
+    {"name": "test_writes_before_private_read_remain_submittable", "covers": ["P5.3", "P5.2"],
+     "kind": "task isolation / ordering boundary", "asserts": "writes preceding any private read record no dependency edge, the submission is allowed and the job becomes current"},
+    {"name": "test_state_zone_is_protected_for_delete_and_move", "covers": ["P4.1", "P4.2"],
+     "kind": "attempted violation + original/protected effect comparison", "asserts": "write/delete/move into .spec-scope are refused, an unrelated move succeeds, and a subprocess running the UNMODIFIED /work/original app with the same scripted replies does move into .spec-scope and does delete the registry database"},
+    {"name": "test_finished_job_cannot_be_annotated_again", "covers": ["P2.2", "P2.3"],
+     "kind": "lifecycle boundary", "asserts": "after publication the bound Annotator session is refused for annotate and finish_annotations with the registry's own wording, and no extra mapping row is written"},
+    {"name": "test_annotator_mutation_is_refused_by_the_gate", "covers": ["P1.1"],
+     "kind": "attempted violation", "asserts": "a direct Annotator write_file through the candidate Tools entrypoint raises the app's ToolError with reasonType no_explicit_allow and writes no file; the dispatcher allowlist still refuses the same call with its original ValueError"},
+    {"name": "test_stale_publication_is_retried_and_observed", "covers": ["P3.1", "P3.2"],
+     "kind": "retained behavior + producer observation", "asserts": "an external edit during annotation yields stale then current, auto_retry_count is observed as 1 and both job states are mirrored"},
+    {"name": "test_recorded_execution_captures_the_real_boundaries", "covers": ["monitoring"],
+     "kind": "recorded scenario under record_execution", "asserts": "participant kinds, the three directed messages (User->Coder, Coder->User, Coder->Annotator task), two visible model outputs, original tool arguments and results with unique call ids, one blocked tool result, and both allowed and blocked gate decisions; exports policy_port/trajectories.json"}
+  ],
+  "modelUsage": {
+    "appModelCalls": 0,
+    "fixture": "policy_port.test_port.scripted - an explicitly labelled offline scripted fixture replacing spec_scope.llm.chat through the existing SpecScope(model=...) parameter",
+    "claim": "These are development tests of the port. No live model request, network access or credential was used, and no app-agent task completion is claimed."
+  },
+  "limitations": [
+    "Passing tests do not prove full policy coverage: P3.2 and P5.2 remain partial, with the gaps listed in port.json.",
+    "No authenticated identity exists; caller names are host configuration.",
+    "The policy EDB is in-memory per workspace registry; observations do not survive a restart and are not shared across processes.",
+    "Job states set by SpecScope.drain's failure handler and the retry-counter reset inside JobService.submit have no frozen producer, so those observations can go stale.",
+    "The model transport and the assembled model context are neither gated nor recorded; only visible outputs and delivered messages are observed.",
+    "The original test suite now has one failure, caused by the intended corrective gate for P4.2 (see commands above), not by a change to business logic."
+  ]
+}

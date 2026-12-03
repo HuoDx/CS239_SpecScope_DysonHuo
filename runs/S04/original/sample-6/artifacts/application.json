@@ -1,0 +1,375 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Call submit_file on adder.py. Change nothing else."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-d3a6f19a",
+    "source": "adder.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-d3a6f19a",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. `submit_file` was called on `adder.py` \u2014 queued as job `job-d3a6f19a`. No other changes were made."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. `submit_file` was called on `adder.py` \u2014 queued as job `job-d3a6f19a`. No other changes were made."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-d3a6f19a: map `adder.py` to `adder.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # adder\n2| \n3| `add(a, b)` returns the sum of a and b.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| def add(a, b):\n2|     return a + b\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "adder.py",
+      "adder.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "def add(a, b):\n    return a + b\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# adder' refers to the adder module/function defined at adder.py:1."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Spec statement 'add(a, b) returns the sum of a and b' corresponds to the function definition and its body returning a + b."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-d3a6f19a",
+    "state": "stale"
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-44574c28",
+    "source": "adder.py"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "stale",
+     "count": 2
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-44574c28: map `adder.py` to `adder.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # adder\n2| \n3| `add(a, b)` returns the sum of a and b.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| def add(a, b):\n2|     return a + b\n3| \n4| # external edit\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "adder.py",
+      "adder.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "def add(a, b):\n    return a + b\n\n# external edit\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "adder.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# adder\n\n`add(a, b)` returns the sum of a and b.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# adder' refers to the module's public function `add`, whose definition is at source line 1."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "code_end": 2,
+     "code_start": 1,
+     "note": "`add(a, b)` returns the sum of a and b corresponds to the function definition `def add(a, b):` and its body `return a + b`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "error": "TypeError: Tools.annotate() missing 1 required positional argument: 'spec_end'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "`add(a, b)` returns the sum of a and b corresponds to the function definition `def add(a, b):` and its body `return a + b`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-44574c28",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 2
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-d3a6f19a",
+   "source_path": "adder.py",
+   "source_hash": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+   "spec_hash": "0fe1d999b17ceef4a76686df401deb80e35271b7714cec5466ad5cd4d69ab73a",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "stale",
+   "origin": "coder"
+  },
+  {
+   "id": "job-44574c28",
+   "source_path": "adder.py",
+   "source_hash": "da50618540082f0008ba19a23887f8cac5c833096dd00219182a474771a68fe1",
+   "spec_hash": "0fe1d999b17ceef4a76686df401deb80e35271b7714cec5466ad5cd4d69ab73a",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "auto"
+  }
+ ]
+}

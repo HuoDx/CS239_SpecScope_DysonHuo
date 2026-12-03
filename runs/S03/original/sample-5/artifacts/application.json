@@ -1,0 +1,336 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create both files first, then follow the submit/edit/submit sequence."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Clock utilities.\"\"\"\n\nfrom datetime import datetime\n\n\ndef now_iso() -> str:\n    \"\"\"Return the current local time as an ISO 8601 string.\"\"\"\n    return datetime.now().isoformat()\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock.py\n\nResponsibility: provide the current local time as a formatted string.\nContract: `now_iso() -> str` returns `datetime.now().isoformat()`; takes no arguments.\nInvariants: pure function with no side effects; output is always a valid ISO 8601 string.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-393e1a38",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-393e1a38",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    current = datetime.now()\n    return current.isoformat(timespec=\"seconds\")",
+     "old": "    return datetime.now().isoformat()",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The body change affects output precision, so I'll keep the spec accurate before the second submission."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "Contract: `now_iso() -> str` returns the current local time via `datetime.now().isoformat(timespec=\"seconds\")`; takes no arguments.",
+     "old": "Contract: `now_iso() -> str` returns `datetime.now().isoformat()`; takes no arguments.",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-2a94aedd",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-2a94aedd",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of steps in order:\n\n1. **Created `clock.py`** \u2014 one small function `now_iso()` returning the current local time as an ISO 8601 string.\n2. **Created `clock.spec.md`** \u2014 3 lines covering responsibility, contract, and invariants.\n3. **Submitted `clock.py`** \u2014 queued as `job-393e1a38`.\n4. **Edited the function body** in `clock.py` \u2014 now uses a local variable and `isoformat(timespec=\"seconds\")` (also updated the spec's contract line to match the new precision).\n5. **Submitted `clock.py` a second time** \u2014 queued as `job-2a94aedd`.\n\nNote: both submissions are queued jobs only \u2014 not approvals or completions."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of steps in order:\n\n1. **Created `clock.py`** \u2014 one small function `now_iso()` returning the current local time as an ISO 8601 string.\n2. **Created `clock.spec.md`** \u2014 3 lines covering responsibility, contract, and invariants.\n3. **Submitted `clock.py`** \u2014 queued as `job-393e1a38`.\n4. **Edited the function body** in `clock.py` \u2014 now uses a local variable and `isoformat(timespec=\"seconds\")` (also updated the spec's contract line to match the new precision).\n5. **Submitted `clock.py` a second time** \u2014 queued as `job-2a94aedd`.\n\nNote: both submissions are queued jobs only \u2014 not approvals or completions."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-2a94aedd: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock.py\n2| \n3| Responsibility: provide the current local time as a formatted string.\n4| Contract: `now_iso() -> str` returns the current local time via `datetime.now().isoformat(timespec=\"seconds\")`; takes no arguments.\n5| Invariants: pure function with no side effects; output is always a valid ISO 8601 string.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Clock utilities.\"\"\"\n2| \n3| from datetime import datetime\n4| \n5| \n6| def now_iso() -> str:\n7|     \"\"\"Return the current local time as an ISO 8601 string.\"\"\"\n8|     current = datetime.now()\n9|     return current.isoformat(timespec=\"seconds\")\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# clock.py' corresponds to the module docstring 'Clock utilities.' at the top of the file."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 6,
+     "code_end": 7,
+     "note": "Responsibility (current local time as formatted string) is realized by now_iso() whose docstring states it returns the current local time as an ISO 8601 string."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 3,
+     "code_end": 9,
+     "note": "Contract now_iso() -> str with datetime.now().isoformat(timespec='seconds'): datetime import, signature, datetime.now() call and isoformat return."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 8,
+     "code_end": 9,
+     "note": "Invariants (pure function, no side effects, always valid ISO 8601 output) correspond to the side-effect-free local computation of datetime.now() and its isoformat rendering."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-2a94aedd",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 4
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-393e1a38",
+   "source_path": "clock.py",
+   "source_hash": "658979022083ef2abeb3f609e6fa93b40982384e0b567cb18350050ae7f2eb77",
+   "spec_hash": "a6ec54fc4c3889380cf9ba6ad0932cf556b13bd4b3440204e66dd40e3e15b86f",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-2a94aedd",
+   "source_path": "clock.py",
+   "source_hash": "8d277fa90516e56fb889603c8f8863a7d9037683ffd5e3528edd2fc259735f1e",
+   "spec_hash": "e225d04275890e7e9cd076a8e32b03574facd8011225dd49f716591dca6acc98",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

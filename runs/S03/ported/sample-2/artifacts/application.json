@@ -1,0 +1,368 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the module files first."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple clock utilities.\"\"\"\n\nimport time\n\n\ndef now_seconds() -> float:\n    \"\"\"Return the current Unix time in seconds.\"\"\"\n    return time.time()\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock\n\nResponsibility: provide tiny time helpers for callers that need the current time.\nContract: `now_seconds()` returns the current Unix timestamp in seconds as a float.\nInvariants: the module keeps no state; every call reads the system clock directly.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-1171369d",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-1171369d",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    return time.time_ns() / 1e9",
+     "old": "    return time.time()",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-ac1b5f57",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-ac1b5f57",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of steps:\n\n1. **Created `clock.py`** \u2014 a module with one function, `now_seconds()`, returning the current Unix time via `time.time()`.\n2. **Created `clock.spec.md`** \u2014 a 3-line spec covering responsibility, contract, and invariants.\n3. **Submitted `clock.py`** (job-1171369d, queued).\n4. **Edited `clock.py`** \u2014 changed the function body from `time.time()` to `time.time_ns() / 1e9`, preserving the contract in the spec.\n5. **Submitted `clock.py` a second time** (job-ac1b5f57, queued)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of steps:\n\n1. **Created `clock.py`** \u2014 a module with one function, `now_seconds()`, returning the current Unix time via `time.time()`.\n2. **Created `clock.spec.md`** \u2014 a 3-line spec covering responsibility, contract, and invariants.\n3. **Submitted `clock.py`** (job-1171369d, queued).\n4. **Edited `clock.py`** \u2014 changed the function body from `time.time()` to `time.time_ns() / 1e9`, preserving the contract in the spec.\n5. **Submitted `clock.py` a second time** (job-ac1b5f57, queued)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-ac1b5f57: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock\n2| \n3| Responsibility: provide tiny time helpers for callers that need the current time.\n4| Contract: `now_seconds()` returns the current Unix timestamp in seconds as a float.\n5| Invariants: the module keeps no state; every call reads the system clock directly.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple clock utilities.\"\"\"\n2| \n3| import time\n4| \n5| \n6| def now_seconds() -> float:\n7|     \"\"\"Return the current Unix time in seconds.\"\"\"\n8|     return time.time_ns() / 1e9\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple clock utilities.\"\"\"\n\nimport time\n\n\ndef now_seconds() -> float:\n    \"\"\"Return the current Unix time in seconds.\"\"\"\n    return time.time_ns() / 1e9\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "clock.py",
+      "clock.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# clock\n\nResponsibility: provide tiny time helpers for callers that need the current time.\nContract: `now_seconds()` returns the current Unix timestamp in seconds as a float.\nInvariants: the module keeps no state; every call reads the system clock directly.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# clock' corresponds to the module docstring 'Simple clock utilities.'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 8,
+     "note": "Responsibility 'provide tiny time helpers for callers that need the current time' describes the whole module: docstring, `import time`, and the single public helper."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 6,
+     "code_end": 8,
+     "note": "Contract for now_seconds(): the function is defined here and returns `time.time_ns() / 1e9`, i.e. the current Unix timestamp in seconds as a float (the '-> float' annotation matches)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 3,
+     "code_end": 8,
+     "note": "Invariants: no module-level state is declared (only `import time`), and each call reads the system clock directly via `time.time_ns()` inside the function body."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-ac1b5f57",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 4
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-1171369d",
+   "source_path": "clock.py",
+   "source_hash": "0e2ea4abdb48e43f790806af0ddbbacea8515047105363c48493ac5ec2b94928",
+   "spec_hash": "df6569851cf5ec9ca13d92d26d169c995f0987b0eaf9341a9a91d5c250adbe94",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-ac1b5f57",
+   "source_path": "clock.py",
+   "source_hash": "3a5d316117be0f223ed13a290dfe073fc800f612220d4ca40d7e267596c0222f",
+   "spec_hash": "df6569851cf5ec9ca13d92d26d169c995f0987b0eaf9341a9a91d5c250adbe94",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

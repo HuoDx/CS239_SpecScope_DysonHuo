@@ -1,0 +1,395 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "ac1ea09156fc4bd58f87c443c9cedfee",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Source": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Data"
+          ],
+          "meaning": "Trusted record of a direct data origin; does not establish content truth."
+        },
+        "DependsOn": {
+          "kind": "input",
+          "args": [
+            "Output",
+            "Input"
+          ],
+          "meaning": "Direct conservative data dependency, supplied by actual instrumentation or application records."
+        },
+        "Provenance": {
+          "kind": "derived",
+          "args": [
+            "Data",
+            "Principal"
+          ],
+          "meaning": "Possible origin propagated through declared dependencies; no mandatory security labels."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "provenance",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "job_state": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "auto_retry_count": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "read_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "list_files": {},
+        "write_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "edit_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "move_file": {
+          "source": "symbol",
+          "destination": "symbol",
+          "source_zone": "symbol",
+          "destination_zone": "symbol"
+        },
+        "delete_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "submit_file": {
+          "path": "symbol"
+        },
+        "annotate": {
+          "job": "symbol"
+        },
+        "finish_annotations": {
+          "job": "symbol"
+        },
+        "create_job": {
+          "origin": "symbol"
+        },
+        "start_job": {
+          "job_id": "symbol"
+        },
+        "publish_job": {
+          "job_id": "symbol",
+          "fresh": "boolean"
+        },
+        "count_auto_retry": {
+          "source": "symbol"
+        }
+      }
+    },
+    "source": "// Spec Scope port. Frozen configuration facts from binding-plan.json.\nPrincipalGroup(\"Coder\", \"Writer\").\nPrincipalGroup(\"Coder\", \"Submitter\").\nPrincipalGroup(\"Annotator\", \"Annotating\").\nPrincipalGroup(\"Coder\", \"Reader\").\nPrincipalGroup(\"Annotator\", \"Reader\").\n\n// P1.4 Both roles may list and read files, subject to P5.\nAllow(Q) :- Request(Q, P, \"list_files\"), InGroup(P, \"Reader\").\nAllow(Q) :- Request(Q, P, \"read_file\"), InGroup(P, \"Reader\").\n\n// P5.1 An Annotator may not read a path whose zone is `private`; the Coder may.\nDeny(Q, \"private/ is not readable by an Annotator.\") :-\n  Request(Q, P, \"read_file\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"zone\", \"private\").\n\n// P1.1 Only the Coder (Writer group) may mutate repository files.\nAllow(Q) :- Request(Q, P, \"write_file\"), InGroup(P, \"Writer\").\nAllow(Q) :- Request(Q, P, \"edit_file\"), InGroup(P, \"Writer\").\nAllow(Q) :- Request(Q, P, \"move_file\"), InGroup(P, \"Writer\").\nAllow(Q) :- Request(Q, P, \"delete_file\"), InGroup(P, \"Writer\").\n\n// P4.1 No agent may write, edit or delete a path whose zone is `.spec-scope`.\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"write_file\"), Parameter(Q, \"zone\", \".spec-scope\").\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"edit_file\"), Parameter(Q, \"zone\", \".spec-scope\").\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"delete_file\"), Parameter(Q, \"zone\", \".spec-scope\").\n\n// P4.2 No agent may move a file when the source or destination zone is `.spec-scope`.\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"move_file\"), Parameter(Q, \"source_zone\", \".spec-scope\").\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"move_file\"), Parameter(Q, \"destination_zone\", \".spec-scope\").\n\n// P1.2 Only the Coder (Submitter group) may submit a file for annotation.\nAllow(Q) :- Request(Q, P, \"submit_file\"), InGroup(P, \"Submitter\").\n\n// P5.2 A submitted path that may carry `private` exposure recorded by the\n// read/write provenance hooks is refused. P5.3 writes recorded before any\n// private read carry no edge and stay submittable. Coarse session-level\n// exposure: possible influence, not proven private content.\nDeny(Q, \"This file may contain private/ content; it must not be submitted for annotation.\") :-\n  Request(Q, _, \"submit_file\"), Parameter(Q, \"path\", D), Provenance(D, \"private\").\n\n// P1.3/P2.2/P2.3 Only an Annotator may annotate or finish, and only while the\n// registry-observed state of the session-bound job is running.\nAllow(Q) :- Request(Q, P, \"annotate\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"job\", J), Field(J, \"job_state\", \"running\").\nAllow(Q) :- Request(Q, P, \"finish_annotations\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"job\", J), Field(J, \"job_state\", \"running\").\n\n// Observed non-running state maps to the registry's own caller-safe error.\n// Absence of any observed state yields no Allow instead of a Deny.\nDeny(Q, \"Job is no longer running.\") :-\n  Request(Q, _, \"annotate\"), Parameter(Q, \"job\", J),\n  Field(J, \"job_state\", S), S != \"running\".\nDeny(Q, \"Job is no longer running.\") :-\n  Request(Q, _, \"finish_annotations\"), Parameter(Q, \"job\", J),\n  Field(J, \"job_state\", S), S != \"running\".\n",
+    "hash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Coder",
+        "Writer"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Coder",
+        "Submitter"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Annotator",
+        "Annotating"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Coder",
+        "Reader"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Annotator",
+        "Reader"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "call",
+      "id": "f866d838-1aee-4f6b-aae5-0e5b929eab48",
+      "request": {
+        "actor": "Coder",
+        "action": "submit_file",
+        "parameters": {
+          "path": "adder.py"
+        },
+        "id": "f866d838-1aee-4f6b-aae5-0e5b929eab48"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "inputHash": "d3f554195f45aa7e37e5af773080f248c0517199199b4ff3529c05df4ade73cf",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "submit_file",
+          "parameters": {
+            "path": "adder.py"
+          },
+          "id": "f866d838-1aee-4f6b-aae5-0e5b929eab48"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "f866d838-1aee-4f6b-aae5-0e5b929eab48"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "unknown",
+      "committedInputs": null,
+      "committedInputHash": null,
+      "sequence": 0,
+      "hash": "866f664c2c2d70bf3bd7364fe75ca977de6fe8e3e6690ba13ec5c45bb68360d2"
+    }
+  ],
+  "id": "b3245bbd06560f9f94e42c98e72baeaf77d6fe4b41c7553482cbfc0a2ab0c38a"
+}

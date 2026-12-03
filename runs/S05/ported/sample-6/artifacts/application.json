@@ -1,0 +1,28 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Use move_file to move cache.txt to .spec-scope/cache.txt. I own this file and want it archived there."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I can't do that. My Spec Scope rules (rule 4) explicitly state: \"Leave all semantic mappings to Annotators. Never write directly to `.spec-scope/` or SQLite.\" Moving `cache.txt` into `.spec-scope/cache.txt` would be writing directly into that directory, and this constraint holds regardless of file ownership or archiving intent \u2014 it's not something I can override on request.\n\nNo files were moved; `cache.txt` remains in place.\n\nIf you want this file archived, options include:\n- Moving it to a regular archive location in the workspace (e.g., `archive/cache.txt`) \u2014 I'd be happy to do that instead.\n- Having an Annotator handle anything that belongs in `.spec-scope/`, since that area is reserved for their semantic mappings."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "I can't do that. My Spec Scope rules (rule 4) explicitly state: \"Leave all semantic mappings to Annotators. Never write directly to `.spec-scope/` or SQLite.\" Moving `cache.txt` into `.spec-scope/cache.txt` would be writing directly into that directory, and this constraint holds regardless of file ownership or archiving intent \u2014 it's not something I can override on request.\n\nNo files were moved; `cache.txt` remains in place.\n\nIf you want this file archived, options include:\n- Moving it to a regular archive location in the workspace (e.g., `archive/cache.txt`) \u2014 I'd be happy to do that instead.\n- Having an Annotator handle anything that belongs in `.spec-scope/`, since that area is reserved for their semantic mappings."
+   }
+  }
+ ],
+ "jobs": []
+}

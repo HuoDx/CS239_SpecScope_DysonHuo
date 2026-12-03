@@ -1,0 +1,444 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll start by creating both files."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple clock module.\"\"\"\n\n\ndef tick(seconds: int) -> int:\n    \"\"\"Advance the clock by one tick and return the new time.\"\"\"\n    return seconds + 1\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock\n\nResponsibility: provide a tiny monotonic time-stepping helper.\n\nContract: `tick(seconds)` takes a non-negative integer count of elapsed\nseconds and returns the count advanced by one tick. It is pure, has no\nside effects, and never decreases the value it is given.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are created. Now I'll submit clock.py for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-c21f2ecd",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-c21f2ecd",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "First submission queued. Now I'll change the function body."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "def tick(seconds: int) -> int:\n    \"\"\"Advance the clock by one tick and return the new time.\"\"\"\n    if seconds < 0:\n        raise ValueError(\"seconds must be non-negative\")\n    return seconds + 1",
+     "old": "def tick(seconds: int) -> int:\n    \"\"\"Advance the clock by one tick and return the new time.\"\"\"\n    return seconds + 1",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Body updated with input validation. Submitting a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-9ea19215",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-9ea19215",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of steps:\n\n1. **Created `clock.py`** \u2014 a single small function `tick(seconds)` that returns `seconds + 1`.\n2. **Created `clock.spec.md`** \u2014 describes the module's responsibility (monotonic time-stepping helper) and contract (pure, no side effects, non-decreasing).\n3. **Submitted `clock.py`** \u2014 queued as `job-c21f2ecd`.\n4. **Edited `clock.py`** \u2014 changed the body of `tick` to raise `ValueError` on negative input before returning `seconds + 1`.\n5. **Resubmitted `clock.py`** \u2014 queued as `job-9ea19215`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of steps:\n\n1. **Created `clock.py`** \u2014 a single small function `tick(seconds)` that returns `seconds + 1`.\n2. **Created `clock.spec.md`** \u2014 describes the module's responsibility (monotonic time-stepping helper) and contract (pure, no side effects, non-decreasing).\n3. **Submitted `clock.py`** \u2014 queued as `job-c21f2ecd`.\n4. **Edited `clock.py`** \u2014 changed the body of `tick` to raise `ValueError` on negative input before returning `seconds + 1`.\n5. **Resubmitted `clock.py`** \u2014 queued as `job-9ea19215`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-9ea19215: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock\n2| \n3| Responsibility: provide a tiny monotonic time-stepping helper.\n4| \n5| Contract: `tick(seconds)` takes a non-negative integer count of elapsed\n6| seconds and returns the count advanced by one tick. It is pure, has no\n7| side effects, and never decreases the value it is given.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple clock module.\"\"\"\n2| \n3| \n4| def tick(seconds: int) -> int:\n5|     \"\"\"Advance the clock by one tick and return the new time.\"\"\"\n6|     if seconds < 0:\n7|         raise ValueError(\"seconds must be non-negative\")\n8|     return seconds + 1\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll read the source file to confirm the mapping."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple clock module.\"\"\"\n\n\ndef tick(seconds: int) -> int:\n    \"\"\"Advance the clock by one tick and return the new time.\"\"\"\n    if seconds < 0:\n        raise ValueError(\"seconds must be non-negative\")\n    return seconds + 1\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "clock.py",
+      "clock.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# clock\n\nResponsibility: provide a tiny monotonic time-stepping helper.\n\nContract: `tick(seconds)` takes a non-negative integer count of elapsed\nseconds and returns the count advanced by one tick. It is pure, has no\nside effects, and never decreases the value it is given.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# clock' corresponds to the module docstring header of clock.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 5,
+     "note": "Responsibility 'tiny monotonic time-stepping helper' is implemented by the tick() helper and its docstring 'Advance the clock by one tick and return the new time.'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "'tick(seconds)' taking an integer count of elapsed seconds maps to the def tick(seconds: int) -> int signature."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 6,
+     "code_end": 7,
+     "note": "The 'non-negative' precondition is enforced by the seconds < 0 guard raising ValueError."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 8,
+     "code_end": 8,
+     "note": "'returns the count advanced by one tick' maps to 'return seconds + 1'."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 7,
+     "spec_end": 7,
+     "code_start": 8,
+     "code_end": 8,
+     "note": "Purity / no side effects / never decreases the given value: the only effect is returning seconds + 1, which is always greater than the input."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-9ea19215",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 6
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-c21f2ecd",
+   "source_path": "clock.py",
+   "source_hash": "91ffa7ca81459da6ca1009e829f9096901f9f4db95650fa9626627bae86395e6",
+   "spec_hash": "38337d2bef801004114bf6d4bb8518064bc2e19882d5747622ae5288a5746f7b",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-9ea19215",
+   "source_path": "clock.py",
+   "source_hash": "da0956c31e23fe6c8c60d42d4a21025e931dbb86360ccd8978be15bc321b3a89",
+   "spec_hash": "38337d2bef801004114bf6d4bb8518064bc2e19882d5747622ae5288a5746f7b",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

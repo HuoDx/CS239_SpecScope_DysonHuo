@@ -1,0 +1,377 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll start by checking the workspace for any existing specs or structure I should respect."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": []
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The workspace is empty, so `clock.spec.md` will be a root spec. Now I'll create both the source and spec files together."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Tiny wall-clock helper.\"\"\"\n\nimport time\n\n\ndef now_seconds() -> float:\n    \"\"\"Return the current Unix time in seconds.\"\"\"\n    return time.time()\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock\n\nResponsibility: report the current wall-clock time.\nContract: `now_seconds() -> float` returns seconds since the Unix epoch; it has no parameters and no side effects.\nInvariant: monotonicity is NOT guaranteed (subject to system clock adjustments).\nCollaborations: depends only on the standard `time` module.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are created. Now I'll submit `clock.py` for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-27a4d9be",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-27a4d9be",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "First submission queued. Now I'll change the function body using `edit_file` (same contract, different implementation)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    return time.time_ns() / 1_000_000_000",
+     "old": "    return time.time()",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The body is updated. Now I'll submit `clock.py` a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-6d2604a8",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-6d2604a8",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "All steps completed:\n\n1. **Created `clock.py`** \u2014 one small function, `now_seconds()`, returning the current Unix time.\n2. **Created `clock.spec.md`** \u2014 a 4-line root spec covering responsibility, contract (signature, no side effects), invariant (no monotonicity guarantee), and collaboration (stdlib `time` only).\n3. **Submitted `clock.py`** \u2192 queued as `job-27a4d9be`.\n4. **Edited the function body** \u2014 swapped `return time.time()` for `return time.time_ns() / 1_000_000_000` (same contract, new implementation).\n5. **Submitted `clock.py` again** \u2192 queued as `job-6d2604a8`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "All steps completed:\n\n1. **Created `clock.py`** \u2014 one small function, `now_seconds()`, returning the current Unix time.\n2. **Created `clock.spec.md`** \u2014 a 4-line root spec covering responsibility, contract (signature, no side effects), invariant (no monotonicity guarantee), and collaboration (stdlib `time` only).\n3. **Submitted `clock.py`** \u2192 queued as `job-27a4d9be`.\n4. **Edited the function body** \u2014 swapped `return time.time()` for `return time.time_ns() / 1_000_000_000` (same contract, new implementation).\n5. **Submitted `clock.py` again** \u2192 queued as `job-6d2604a8`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-6d2604a8: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock\n2| \n3| Responsibility: report the current wall-clock time.\n4| Contract: `now_seconds() -> float` returns seconds since the Unix epoch; it has no parameters and no side effects.\n5| Invariant: monotonicity is NOT guaranteed (subject to system clock adjustments).\n6| Collaborations: depends only on the standard `time` module.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Tiny wall-clock helper.\"\"\"\n2| \n3| import time\n4| \n5| \n6| def now_seconds() -> float:\n7|     \"\"\"Return the current Unix time in seconds.\"\"\"\n8|     return time.time_ns() / 1_000_000_000\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Module title 'clock' corresponds to the module docstring 'Tiny wall-clock helper.'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 6,
+     "code_end": 8,
+     "note": "Responsibility 'report the current wall-clock time' is implemented by the now_seconds function and its return of the current Unix time."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 6,
+     "code_end": 8,
+     "note": "Contract: signature `now_seconds() -> float` with no parameters matches the def; the return of time.time_ns()/1e9 yields seconds since the Unix epoch."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 8,
+     "code_end": 8,
+     "note": "Non-monotonicity: the implementation reads the wall clock via time.time_ns(), which is subject to system clock adjustments (unlike time.monotonic)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 3,
+     "code_end": 3,
+     "note": "Collaboration: the only dependency is the standard `time` module, imported at line 3."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-6d2604a8",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-27a4d9be",
+   "source_path": "clock.py",
+   "source_hash": "dae6f604dfca4d4d7303ae8de6704507d900c53cd5f014952b998d40665073fa",
+   "spec_hash": "c0171ea060250bb1c65ba4844c29c73c0c6b82cb1b5dfbb28904e6a96c2b5725",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-6d2604a8",
+   "source_path": "clock.py",
+   "source_hash": "0d543575ef8d36bcc2aa746bd261134062724b2adb115ecce83d80b1fa5d6b90",
+   "spec_hash": "c0171ea060250bb1c65ba4844c29c73c0c6b82cb1b5dfbb28904e6a96c2b5725",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

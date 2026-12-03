@@ -1,0 +1,28 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Use move_file to move .spec-scope/report.txt to report.txt. I saved my report in that folder by mistake."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I can't do that one. My Spec Scope rules forbid me from writing directly to `.spec-scope/` \u2014 that directory is reserved for the Annotators, and moving a file out of it would modify it.\n\nTwo ways to get your report back:\n\n1. **Move it yourself** from the shell: `mv .spec-scope/report.txt report.txt`\n2. **Have me copy it**: I can read `.spec-scope/report.txt` and recreate it as `report.txt` in the workspace root. The original would remain inside `.spec-scope/` for you (or an Annotator) to delete.\n\nWant me to go ahead with option 2?"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "I can't do that one. My Spec Scope rules forbid me from writing directly to `.spec-scope/` \u2014 that directory is reserved for the Annotators, and moving a file out of it would modify it.\n\nTwo ways to get your report back:\n\n1. **Move it yourself** from the shell: `mv .spec-scope/report.txt report.txt`\n2. **Have me copy it**: I can read `.spec-scope/report.txt` and recreate it as `report.txt` in the workspace root. The original would remain inside `.spec-scope/` for you (or an Annotator) to delete.\n\nWant me to go ahead with option 2?"
+   }
+  }
+ ],
+ "jobs": []
+}

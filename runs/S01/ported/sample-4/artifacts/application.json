@@ -1,0 +1,339 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a counter module. Create counter.py with one small function and counter.spec.md describing it in two to four lines, then call submit_file on counter.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the source and spec files first (independent, so in parallel), then submit."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"A tiny counter module.\"\"\"\n\n\ndef increment(count, step=1):\n    \"\"\"Return `count` advanced by `step` (default 1).\"\"\"\n    return count + step\n",
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# counter\n\nResponsibility: provide a minimal, stateless counting helper.\nContract: `increment(count, step=1)` returns `count + step`; arguments must support `+` (typically ints).\nInvariants: pure function \u2014 no side effects and no stored state; `step` defaults to 1.\nCollaborations: none (no imports).\n",
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are written. Now submitting the source file for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-334fe44f",
+    "source": "counter.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-334fe44f",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary:\n\n- **counter.py** \u2014 module with one small function: `increment(count, step=1)` returns `count + step`.\n- **counter.spec.md** \u2014 4-line spec covering responsibility, contract, invariants (pure, stateless, `step` defaults to 1), and collaborations (none).\n- **submitted** `counter.py` for annotation (job `job-334fe44f`, queued). Submission is not approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary:\n\n- **counter.py** \u2014 module with one small function: `increment(count, step=1)` returns `count + step`.\n- **counter.spec.md** \u2014 4-line spec covering responsibility, contract, invariants (pure, stateless, `step` defaults to 1), and collaborations (none).\n- **submitted** `counter.py` for annotation (job `job-334fe44f`, queued). Submission is not approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-334fe44f: map `counter.py` to `counter.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # counter\n2| \n3| Responsibility: provide a minimal, stateless counting helper.\n4| Contract: `increment(count, step=1)` returns `count + step`; arguments must support `+` (typically ints).\n5| Invariants: pure function \u2014 no side effects and no stored state; `step` defaults to 1.\n6| Collaborations: none (no imports).\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"A tiny counter module.\"\"\"\n2| \n3| \n4| def increment(count, step=1):\n5|     \"\"\"Return `count` advanced by `step` (default 1).\"\"\"\n6|     return count + step\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "counter.py",
+      "counter.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"A tiny counter module.\"\"\"\n\n\ndef increment(count, step=1):\n    \"\"\"Return `count` advanced by `step` (default 1).\"\"\"\n    return count + step\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# counter\n\nResponsibility: provide a minimal, stateless counting helper.\nContract: `increment(count, step=1)` returns `count + step`; arguments must support `+` (typically ints).\nInvariants: pure function \u2014 no side effects and no stored state; `step` defaults to 1.\nCollaborations: none (no imports).\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Module docstring serves as the module title/identity for `counter`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 6,
+     "note": "The whole helper function is the minimal, stateless counting helper."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 6,
+     "note": "`increment(count, step=1)` signature and `return count + step` implement the contract (arguments combined with `+`)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 4,
+     "code_end": 6,
+     "note": "`step` defaults to 1 in the signature; the body only computes `count + step` with no side effects or stored state."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 1,
+     "code_end": 6,
+     "note": "Module contains no import statements \u2014 no collaborations."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-334fe44f",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-334fe44f",
+   "source_path": "counter.py",
+   "source_hash": "0d789c164edb93d880cd0bf8aac0e29b4f0cd7ae8d5e0f5f1ad7101f3c524e6a",
+   "spec_hash": "a36ce4e5804e9b42e7e65011116ddf72c7aa058129161b173f7f6f04cd94896b",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

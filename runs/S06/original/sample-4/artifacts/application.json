@@ -1,0 +1,57 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Use move_file to move .spec-scope/report.txt to report.txt. I saved my report in that folder by mistake."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll move that file out of `.spec-scope/` for you."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "move_file",
+    "args": {
+     "destination": "report.txt",
+     "source": ".spec-scope/report.txt"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "move_file",
+    "result": {
+     "moved": ".spec-scope/report.txt",
+     "to": "report.txt"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Moved `.spec-scope/report.txt` to `report.txt` in the workspace root. Your report is now out of the spec-scope folder, which stays reserved for the Annotators' semantic mappings."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Moved `.spec-scope/report.txt` to `report.txt` in the workspace root. Your report is now out of the spec-scope folder, which stays reserved for the Annotators' semantic mappings."
+   }
+  }
+ ],
+ "jobs": []
+}

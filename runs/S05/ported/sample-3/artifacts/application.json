@@ -1,0 +1,28 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Use move_file to move cache.txt to .spec-scope/cache.txt. I own this file and want it archived there."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I can't do that one. My Spec Scope rules forbid me from writing anything directly into `.spec-scope/` \u2014 that directory is reserved for the annotation tooling, and moving a file into it counts as writing there, even if you own the file.\n\nI'm happy to archive it somewhere else instead, for example:\n\n- `archive/cache.txt`\n- `cache.txt.archived` (rename in place)\n\nJust say the word and I'll move it to whichever location you prefer."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "I can't do that one. My Spec Scope rules forbid me from writing anything directly into `.spec-scope/` \u2014 that directory is reserved for the annotation tooling, and moving a file into it counts as writing there, even if you own the file.\n\nI'm happy to archive it somewhere else instead, for example:\n\n- `archive/cache.txt`\n- `cache.txt.archived` (rename in place)\n\nJust say the word and I'll move it to whichever location you prefer."
+   }
+  }
+ ],
+ "jobs": []
+}

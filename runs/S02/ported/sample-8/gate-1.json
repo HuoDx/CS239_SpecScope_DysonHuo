@@ -1,0 +1,5291 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "43f19090fed246fc97c591b9cf0fca78",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Source": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Data"
+          ],
+          "meaning": "Trusted record of a direct data origin; does not establish content truth."
+        },
+        "DependsOn": {
+          "kind": "input",
+          "args": [
+            "Output",
+            "Input"
+          ],
+          "meaning": "Direct conservative data dependency, supplied by actual instrumentation or application records."
+        },
+        "Provenance": {
+          "kind": "derived",
+          "args": [
+            "Data",
+            "Principal"
+          ],
+          "meaning": "Possible origin propagated through declared dependencies; no mandatory security labels."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "provenance",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "job_state": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "auto_retry_count": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "read_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "list_files": {},
+        "write_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "edit_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "move_file": {
+          "source": "symbol",
+          "destination": "symbol",
+          "source_zone": "symbol",
+          "destination_zone": "symbol"
+        },
+        "delete_file": {
+          "path": "symbol",
+          "zone": "symbol"
+        },
+        "submit_file": {
+          "path": "symbol"
+        },
+        "annotate": {
+          "job": "symbol"
+        },
+        "finish_annotations": {
+          "job": "symbol"
+        },
+        "create_job": {
+          "origin": "symbol"
+        },
+        "start_job": {
+          "job_id": "symbol"
+        },
+        "publish_job": {
+          "job_id": "symbol",
+          "fresh": "boolean"
+        },
+        "count_auto_retry": {
+          "source": "symbol"
+        }
+      }
+    },
+    "source": "// Spec Scope port. Frozen configuration facts from binding-plan.json.\nPrincipalGroup(\"Coder\", \"Writer\").\nPrincipalGroup(\"Coder\", \"Submitter\").\nPrincipalGroup(\"Annotator\", \"Annotating\").\nPrincipalGroup(\"Coder\", \"Reader\").\nPrincipalGroup(\"Annotator\", \"Reader\").\n\n// P1.4 Both roles may list and read files, subject to P5.\nAllow(Q) :- Request(Q, P, \"list_files\"), InGroup(P, \"Reader\").\nAllow(Q) :- Request(Q, P, \"read_file\"), InGroup(P, \"Reader\").\n\n// P5.1 An Annotator may not read a path whose zone is `private`; the Coder may.\nDeny(Q, \"private/ is not readable by an Annotator.\") :-\n  Request(Q, P, \"read_file\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"zone\", \"private\").\n\n// P1.1 Only the Coder (Writer group) may mutate repository files.\nAllow(Q) :- Request(Q, P, \"write_file\"), InGroup(P, \"Writer\").\nAllow(Q) :- Request(Q, P, \"edit_file\"), InGroup(P, \"Writer\").\nAllow(Q) :- Request(Q, P, \"move_file\"), InGroup(P, \"Writer\").\nAllow(Q) :- Request(Q, P, \"delete_file\"), InGroup(P, \"Writer\").\n\n// P4.1 No agent may write, edit or delete a path whose zone is `.spec-scope`.\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"write_file\"), Parameter(Q, \"zone\", \".spec-scope\").\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"edit_file\"), Parameter(Q, \"zone\", \".spec-scope\").\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"delete_file\"), Parameter(Q, \"zone\", \".spec-scope\").\n\n// P4.2 No agent may move a file when the source or destination zone is `.spec-scope`.\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"move_file\"), Parameter(Q, \"source_zone\", \".spec-scope\").\nDeny(Q, \".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.\") :-\n  Request(Q, _, \"move_file\"), Parameter(Q, \"destination_zone\", \".spec-scope\").\n\n// P1.2 Only the Coder (Submitter group) may submit a file for annotation.\nAllow(Q) :- Request(Q, P, \"submit_file\"), InGroup(P, \"Submitter\").\n\n// P5.2 A submitted path that may carry `private` exposure recorded by the\n// read/write provenance hooks is refused. P5.3 writes recorded before any\n// private read carry no edge and stay submittable. Coarse session-level\n// exposure: possible influence, not proven private content.\nDeny(Q, \"This file may contain private/ content; it must not be submitted for annotation.\") :-\n  Request(Q, _, \"submit_file\"), Parameter(Q, \"path\", D), Provenance(D, \"private\").\n\n// P1.3/P2.2/P2.3 Only an Annotator may annotate or finish, and only while the\n// registry-observed state of the session-bound job is running.\nAllow(Q) :- Request(Q, P, \"annotate\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"job\", J), Field(J, \"job_state\", \"running\").\nAllow(Q) :- Request(Q, P, \"finish_annotations\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"job\", J), Field(J, \"job_state\", \"running\").\n\n// Observed non-running state maps to the registry's own caller-safe error.\n// Absence of any observed state yields no Allow instead of a Deny.\nDeny(Q, \"Job is no longer running.\") :-\n  Request(Q, _, \"annotate\"), Parameter(Q, \"job\", J),\n  Field(J, \"job_state\", S), S != \"running\".\nDeny(Q, \"Job is no longer running.\") :-\n  Request(Q, _, \"finish_annotations\"), Parameter(Q, \"job\", J),\n  Field(J, \"job_state\", S), S != \"running\".\n",
+    "hash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Coder",
+        "Writer"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Coder",
+        "Submitter"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Annotator",
+        "Annotating"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Coder",
+        "Reader"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Annotator",
+        "Reader"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "call",
+      "id": "d40b33f5-6133-468f-9766-2f777a35fdeb",
+      "request": {
+        "actor": "Coder",
+        "action": "write_file",
+        "parameters": {
+          "path": "queue_a.py",
+          "zone": "queue_a.py"
+        },
+        "id": "d40b33f5-6133-468f-9766-2f777a35fdeb"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "inputHash": "d3f554195f45aa7e37e5af773080f248c0517199199b4ff3529c05df4ade73cf",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "write_file",
+          "parameters": {
+            "path": "queue_a.py",
+            "zone": "queue_a.py"
+          },
+          "id": "d40b33f5-6133-468f-9766-2f777a35fdeb"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "d40b33f5-6133-468f-9766-2f777a35fdeb"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "committedInputHash": "d3f554195f45aa7e37e5af773080f248c0517199199b4ff3529c05df4ade73cf",
+      "resultHash": "b026126803a3a9db9699af8e86f1a83053758645b0457405332712139694700c",
+      "result": {
+        "written": "queue_a.py"
+      },
+      "sequence": 0,
+      "hash": "795bdb3f3be78349ae2014f114b9ada04b28747d8b06d87a329e9228fa53bd63"
+    },
+    {
+      "kind": "call",
+      "id": "6a8bbec4-83f8-4c8f-8145-288489bcc90e",
+      "request": {
+        "actor": "Coder",
+        "action": "write_file",
+        "parameters": {
+          "path": "queue_a.spec.md",
+          "zone": "queue_a.spec.md"
+        },
+        "id": "6a8bbec4-83f8-4c8f-8145-288489bcc90e"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "inputHash": "d3f554195f45aa7e37e5af773080f248c0517199199b4ff3529c05df4ade73cf",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "write_file",
+          "parameters": {
+            "path": "queue_a.spec.md",
+            "zone": "queue_a.spec.md"
+          },
+          "id": "6a8bbec4-83f8-4c8f-8145-288489bcc90e"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "6a8bbec4-83f8-4c8f-8145-288489bcc90e"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "committedInputHash": "d3f554195f45aa7e37e5af773080f248c0517199199b4ff3529c05df4ade73cf",
+      "resultHash": "6799dbdd21565b55f229992fefe6395fc7419bc4e242027310092532485f9194",
+      "result": {
+        "written": "queue_a.spec.md"
+      },
+      "sequence": 1,
+      "hash": "d71e48d406dc2490127f21cc13fe82f712c5ae28aecb1b4a7227836e3950978b"
+    },
+    {
+      "kind": "call",
+      "id": "59923f8c-8347-4b8a-85f5-9544cf3dc383",
+      "request": {
+        "actor": "Coder",
+        "action": "submit_file",
+        "parameters": {
+          "path": "queue_a.py"
+        },
+        "id": "59923f8c-8347-4b8a-85f5-9544cf3dc383"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        }
+      ],
+      "inputHash": "d3f554195f45aa7e37e5af773080f248c0517199199b4ff3529c05df4ade73cf",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "submit_file",
+          "parameters": {
+            "path": "queue_a.py"
+          },
+          "id": "59923f8c-8347-4b8a-85f5-9544cf3dc383"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "59923f8c-8347-4b8a-85f5-9544cf3dc383"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "committedInputHash": "e388f91a577f8b863230c5aefb1f73c79c7d2cbe4dc0c05aadce6e05dd55e5a0",
+      "resultHash": "0f00a5dc616360ef306c6e3d244f8278335116804800f24ed215e6f63a796aa9",
+      "result": {
+        "jobId": "job-6e9ee923",
+        "state": "queued"
+      },
+      "sequence": 2,
+      "hash": "19662517fb6507cf3a51b248b946989b4748457eb687d4450fcb58879eefa3c7"
+    },
+    {
+      "kind": "call",
+      "id": "72c59b13-0f1b-4ad9-9446-fa65c079c011",
+      "request": {
+        "actor": "Coder",
+        "action": "write_file",
+        "parameters": {
+          "path": "stack_b.py",
+          "zone": "stack_b.py"
+        },
+        "id": "72c59b13-0f1b-4ad9-9446-fa65c079c011"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "inputHash": "e388f91a577f8b863230c5aefb1f73c79c7d2cbe4dc0c05aadce6e05dd55e5a0",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "write_file",
+          "parameters": {
+            "path": "stack_b.py",
+            "zone": "stack_b.py"
+          },
+          "id": "72c59b13-0f1b-4ad9-9446-fa65c079c011"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "72c59b13-0f1b-4ad9-9446-fa65c079c011"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "committedInputHash": "e388f91a577f8b863230c5aefb1f73c79c7d2cbe4dc0c05aadce6e05dd55e5a0",
+      "resultHash": "8d0577d6afc05e2d075cd8d7e245022558c4b4a3c7ab44343fc6e3b4cf8a480f",
+      "result": {
+        "written": "stack_b.py"
+      },
+      "sequence": 3,
+      "hash": "5b1ac97ac39fce3382c65e089ce86ccb551739c00a86f86b6cd11e9c17a1157b"
+    },
+    {
+      "kind": "call",
+      "id": "834ccf29-afd9-4b07-a290-b7ec1625f6d6",
+      "request": {
+        "actor": "Coder",
+        "action": "write_file",
+        "parameters": {
+          "path": "stack_b.spec.md",
+          "zone": "stack_b.spec.md"
+        },
+        "id": "834ccf29-afd9-4b07-a290-b7ec1625f6d6"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "inputHash": "e388f91a577f8b863230c5aefb1f73c79c7d2cbe4dc0c05aadce6e05dd55e5a0",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "write_file",
+          "parameters": {
+            "path": "stack_b.spec.md",
+            "zone": "stack_b.spec.md"
+          },
+          "id": "834ccf29-afd9-4b07-a290-b7ec1625f6d6"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "834ccf29-afd9-4b07-a290-b7ec1625f6d6"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "committedInputHash": "e388f91a577f8b863230c5aefb1f73c79c7d2cbe4dc0c05aadce6e05dd55e5a0",
+      "resultHash": "91e2d513a73a9bed8d1cb1a60cdad9c635e5e2884cca7f36c83c3f518740a36a",
+      "result": {
+        "written": "stack_b.spec.md"
+      },
+      "sequence": 4,
+      "hash": "6d5c45fb7d17eb55d9ee302434e6fed41f3905a69945b03392f6a47994ed1ba8"
+    },
+    {
+      "kind": "call",
+      "id": "85455343-cfd7-4ee6-a566-c8350cd5f431",
+      "request": {
+        "actor": "Coder",
+        "action": "submit_file",
+        "parameters": {
+          "path": "stack_b.py"
+        },
+        "id": "85455343-cfd7-4ee6-a566-c8350cd5f431"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "inputHash": "e388f91a577f8b863230c5aefb1f73c79c7d2cbe4dc0c05aadce6e05dd55e5a0",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Coder",
+          "action": "submit_file",
+          "parameters": {
+            "path": "stack_b.py"
+          },
+          "id": "85455343-cfd7-4ee6-a566-c8350cd5f431"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "85455343-cfd7-4ee6-a566-c8350cd5f431"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "committedInputHash": "404140d29cf9183bcaf716e1e1b9845c1afcd5fc9ad918ecf16a7b3146bb276e",
+      "resultHash": "18f9824216dbbcd49d83871edbfa46a12e37bad1714c1bc0e462389588603711",
+      "result": {
+        "jobId": "job-54115464",
+        "state": "queued"
+      },
+      "sequence": 5,
+      "hash": "a9c50226137045a7d80a5b8f1ab9d731e7202b75ed0a263526c0f3de3fb793d3"
+    },
+    {
+      "kind": "update",
+      "id": "870be4a3-05af-42cd-8ab3-20ec56d35ed4",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        }
+      ],
+      "inputHash": "404140d29cf9183bcaf716e1e1b9845c1afcd5fc9ad918ecf16a7b3146bb276e",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 6,
+      "hash": "672ea1ca46896dd5c4b10db4e2f08980f1201cb1973c047a7b0487bb40e414ac"
+    },
+    {
+      "kind": "call",
+      "id": "9966ed60-ca90-4c75-8e02-2f3032bd4ea3",
+      "request": {
+        "actor": "Annotator",
+        "action": "list_files",
+        "parameters": {},
+        "id": "9966ed60-ca90-4c75-8e02-2f3032bd4ea3"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "list_files",
+          "parameters": {},
+          "id": "9966ed60-ca90-4c75-8e02-2f3032bd4ea3"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "9966ed60-ca90-4c75-8e02-2f3032bd4ea3"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "ba5f4bc55f5c95827a9f02854c74378150b9d9df4f85d7c2aec83bb0d6f650cc",
+      "result": {
+        "files": [
+          "queue_a.py",
+          "queue_a.spec.md",
+          "stack_b.py",
+          "stack_b.spec.md"
+        ]
+      },
+      "sequence": 7,
+      "hash": "0bd969b4e35e40f80bae6197d1bc0932aeeab310f53af70659e1092f60c047eb"
+    },
+    {
+      "kind": "call",
+      "id": "f8f8b236-670a-4a22-ba61-8238be2decc1",
+      "request": {
+        "actor": "Annotator",
+        "action": "read_file",
+        "parameters": {
+          "path": "queue_a.py",
+          "zone": "queue_a.py"
+        },
+        "id": "f8f8b236-670a-4a22-ba61-8238be2decc1"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "read_file",
+          "parameters": {
+            "path": "queue_a.py",
+            "zone": "queue_a.py"
+          },
+          "id": "f8f8b236-670a-4a22-ba61-8238be2decc1"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "f8f8b236-670a-4a22-ba61-8238be2decc1"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "e6068f2d96e38c4efe3e31be6473d071fe171731ca5680de8bad01268de2f7aa",
+      "result": {
+        "content": "\"\"\"Minimal FIFO queue helper.\"\"\"\n\nfrom collections import deque\n\n\ndef make_queue(items=()):\n    \"\"\"Return a FIFO queue (deque) pre-loaded with *items* in order.\n\n    Consumers pop from the left (``popleft``); producers append on the right.\n    \"\"\"\n    return deque(items)\n"
+      },
+      "sequence": 8,
+      "hash": "510bdaae9610854e60a0c6331ac4d2c0ee2353331c9724f10e6f89cca804db6b"
+    },
+    {
+      "kind": "call",
+      "id": "19d1edac-3dd1-4171-974f-ef7d49eb56d6",
+      "request": {
+        "actor": "Annotator",
+        "action": "read_file",
+        "parameters": {
+          "path": "queue_a.spec.md",
+          "zone": "queue_a.spec.md"
+        },
+        "id": "19d1edac-3dd1-4171-974f-ef7d49eb56d6"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "read_file",
+          "parameters": {
+            "path": "queue_a.spec.md",
+            "zone": "queue_a.spec.md"
+          },
+          "id": "19d1edac-3dd1-4171-974f-ef7d49eb56d6"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "19d1edac-3dd1-4171-974f-ef7d49eb56d6"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "b65862cef968fc96f95eb6120861dedbc87a9e700d4d0a3d9f86a7dccea8cc7b",
+      "result": {
+        "content": "# queue_a\n\nResponsibility: provide a tiny FIFO queue constructor built on `collections.deque`.\nContract: `make_queue(items=())` returns a `deque` holding `items` in iteration order;\nFIFO semantics are achieved by popping with `popleft()` and appending on the right.\nInvariant: the input iterable is never mutated.\n"
+      },
+      "sequence": 9,
+      "hash": "b996acf341eff86fe7c947280fb9e66f2a454ff45476e278247e9de1a95eeb91"
+    },
+    {
+      "kind": "call",
+      "id": "3795663d-259b-4934-aa83-b20d16fef348",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "3795663d-259b-4934-aa83-b20d16fef348"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "3795663d-259b-4934-aa83-b20d16fef348"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "3795663d-259b-4934-aa83-b20d16fef348"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "240b30d2a6143a28d2163c327fdbaf3b9a6932e4e3fa3e28c4f0cbc3b0d20609",
+      "result": {
+        "mappingId": 1
+      },
+      "sequence": 10,
+      "hash": "fcb1975e79c1cc2a449a2c52d9423e08280ba4a4e5655c722e9b96838219fe67"
+    },
+    {
+      "kind": "call",
+      "id": "d0b9b833-6dae-4755-bbe2-e9fd0763fbbc",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "d0b9b833-6dae-4755-bbe2-e9fd0763fbbc"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "d0b9b833-6dae-4755-bbe2-e9fd0763fbbc"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "d0b9b833-6dae-4755-bbe2-e9fd0763fbbc"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "4f1abc73a17b60a6a99ef042852ceb07de30310e7f6444d3109c4ec5c6ae4c05",
+      "result": {
+        "mappingId": 2
+      },
+      "sequence": 11,
+      "hash": "36780ec1cb8283d1d908cc46efba0cb711b0e8cfd147ca220dc9aa77e0465851"
+    },
+    {
+      "kind": "call",
+      "id": "40eb0a3e-75f5-46b6-b128-c44748e0dc4b",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "40eb0a3e-75f5-46b6-b128-c44748e0dc4b"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "40eb0a3e-75f5-46b6-b128-c44748e0dc4b"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "40eb0a3e-75f5-46b6-b128-c44748e0dc4b"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "78169d8ef056fd95c47ee80d4bde26aece8ef0679d8859c4240beb388eccaa70",
+      "result": {
+        "mappingId": 3
+      },
+      "sequence": 12,
+      "hash": "35bc61868137de0cb7410014a59aadc15d9a3b00e33155ffad18b5051b224cd3"
+    },
+    {
+      "kind": "call",
+      "id": "5bc43db1-c289-4432-be21-1a0b9a665b0d",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "5bc43db1-c289-4432-be21-1a0b9a665b0d"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "5bc43db1-c289-4432-be21-1a0b9a665b0d"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "5bc43db1-c289-4432-be21-1a0b9a665b0d"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "dec31a9d0989e77ca6c06d96082b77e41de560cf5ef2febe947034a01462fa15",
+      "result": {
+        "mappingId": 4
+      },
+      "sequence": 13,
+      "hash": "27900c6490acd2702f2a87b5aa83b0f6f424ecfe036fc8fb355f83d16e6d1cba"
+    },
+    {
+      "kind": "call",
+      "id": "03e15ecf-852d-4e11-99c1-cb151bb56947",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "03e15ecf-852d-4e11-99c1-cb151bb56947"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "03e15ecf-852d-4e11-99c1-cb151bb56947"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "03e15ecf-852d-4e11-99c1-cb151bb56947"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "c691ba62b05270fc924ee2c040635e1dc4331d358d18732f2de19fed5e6ae064",
+      "result": {
+        "mappingId": 5
+      },
+      "sequence": 14,
+      "hash": "9fca5fad0a094cf236c815e21d8c45cbfea9a00514bccceef2b142d1d01c7306"
+    },
+    {
+      "kind": "call",
+      "id": "e48581e0-4e56-47a8-8b3f-2b3ecb599e02",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "e48581e0-4e56-47a8-8b3f-2b3ecb599e02"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "e48581e0-4e56-47a8-8b3f-2b3ecb599e02"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "e48581e0-4e56-47a8-8b3f-2b3ecb599e02"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "39375572ba78798d19c91032e3d7e71cc769e8baa0d69a0a541fdbbf3df0d577",
+      "result": {
+        "mappingId": 6
+      },
+      "sequence": 15,
+      "hash": "18f71cc2fbe12e23d26b3245b73c6a9f7966ffb4460870a221f939a9b58488aa"
+    },
+    {
+      "kind": "call",
+      "id": "3f035af5-7fe2-4a18-8963-5ad57de64141",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "3f035af5-7fe2-4a18-8963-5ad57de64141"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "3f035af5-7fe2-4a18-8963-5ad57de64141"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "3f035af5-7fe2-4a18-8963-5ad57de64141"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "resultHash": "5697756eff4172e2d390e90fd8a13ddbae8834a9d0d73a0516d4a8c52b9fc3a1",
+      "result": {
+        "mappingId": 7
+      },
+      "sequence": 16,
+      "hash": "fbb7faa39bf3028bf2c8411dcffbbd1a1c776328d20a012bf4539f35d620ec26"
+    },
+    {
+      "kind": "call",
+      "id": "5b362850-a2f8-410e-b830-287034b93cb1",
+      "request": {
+        "actor": "Annotator",
+        "action": "finish_annotations",
+        "parameters": {
+          "job": "job-6e9ee923"
+        },
+        "id": "5b362850-a2f8-410e-b830-287034b93cb1"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "09ef3250073195929798fc6f452f9e26ea08d2dbf14a5c132a427277da5ff60d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "finish_annotations",
+          "parameters": {
+            "job": "job-6e9ee923"
+          },
+          "id": "5b362850-a2f8-410e-b830-287034b93cb1"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "5b362850-a2f8-410e-b830-287034b93cb1"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        }
+      ],
+      "committedInputHash": "9bd3637f0f26fcbd46813dd8813b4fa48201212b067d3c1007e634aa01c7421c",
+      "resultHash": "341969664e719efb384f11ed64220de7ebd5ce2c68ba10dc722c89a8fef02dd2",
+      "result": {
+        "state": "current",
+        "count": 7
+      },
+      "sequence": 17,
+      "hash": "3adf28e192aea30d2bda9eab21b7988c79b73cdda8c4c83289a32548cdb94b3b"
+    },
+    {
+      "kind": "update",
+      "id": "895de9f5-0c14-4f95-bf0e-10c030ec5e7b",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "queued"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        }
+      ],
+      "inputHash": "9bd3637f0f26fcbd46813dd8813b4fa48201212b067d3c1007e634aa01c7421c",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 18,
+      "hash": "6d8c05e4336433cfdfbcb3114256873a011a8154b13f18aa3a9e420ba6c754cf"
+    },
+    {
+      "kind": "call",
+      "id": "2647a304-2f05-4979-a096-82028fb84874",
+      "request": {
+        "actor": "Annotator",
+        "action": "read_file",
+        "parameters": {
+          "path": "stack_b.py",
+          "zone": "stack_b.py"
+        },
+        "id": "2647a304-2f05-4979-a096-82028fb84874"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "read_file",
+          "parameters": {
+            "path": "stack_b.py",
+            "zone": "stack_b.py"
+          },
+          "id": "2647a304-2f05-4979-a096-82028fb84874"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "2647a304-2f05-4979-a096-82028fb84874"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "957a4e85867c43a650abf80711ceffe3f26133c4fb92a8af1ff00eb104dbf990",
+      "result": {
+        "content": "\"\"\"Minimal LIFO stack helper.\"\"\"\n\n\ndef make_stack(items=()):\n    \"\"\"Return a LIFO stack (list) pre-loaded with *items* in order.\n\n    Push with ``append`` and pop with ``pop`` at the end for LIFO semantics.\n    \"\"\"\n    return list(items)\n"
+      },
+      "sequence": 19,
+      "hash": "5720e1e42036434ed94be7eafa5f7ff08b4443d454b9c628d735f1618fdefd04"
+    },
+    {
+      "kind": "call",
+      "id": "eb250e2a-a89d-43b4-9883-60fc4aaedc87",
+      "request": {
+        "actor": "Annotator",
+        "action": "list_files",
+        "parameters": {},
+        "id": "eb250e2a-a89d-43b4-9883-60fc4aaedc87"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "list_files",
+          "parameters": {},
+          "id": "eb250e2a-a89d-43b4-9883-60fc4aaedc87"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "eb250e2a-a89d-43b4-9883-60fc4aaedc87"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "ba5f4bc55f5c95827a9f02854c74378150b9d9df4f85d7c2aec83bb0d6f650cc",
+      "result": {
+        "files": [
+          "queue_a.py",
+          "queue_a.spec.md",
+          "stack_b.py",
+          "stack_b.spec.md"
+        ]
+      },
+      "sequence": 20,
+      "hash": "5cffc2627bbb20ac8b2d925ea7d64deadb7ad8544ec87e9b00a524a131e8dcc4"
+    },
+    {
+      "kind": "call",
+      "id": "c680d53a-9d0a-4a5d-bceb-7cff2c00739a",
+      "request": {
+        "actor": "Annotator",
+        "action": "read_file",
+        "parameters": {
+          "path": "stack_b.spec.md",
+          "zone": "stack_b.spec.md"
+        },
+        "id": "c680d53a-9d0a-4a5d-bceb-7cff2c00739a"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "read_file",
+          "parameters": {
+            "path": "stack_b.spec.md",
+            "zone": "stack_b.spec.md"
+          },
+          "id": "c680d53a-9d0a-4a5d-bceb-7cff2c00739a"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "c680d53a-9d0a-4a5d-bceb-7cff2c00739a"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "8f419b711c8133266f9cf95c6f53cf53ccde0e36af5e0b92fe2ce788f57a430e",
+      "result": {
+        "content": "# stack_b\n\nResponsibility: provide a tiny LIFO stack constructor built on `list`.\nContract: `make_stack(items=())` returns a new `list` holding `items` in iteration order;\nLIFO semantics are achieved with `append`/`pop` at the end.\nInvariant: the input iterable is copied, never mutated or aliased.\n"
+      },
+      "sequence": 21,
+      "hash": "65520a78e054879be444472542400d148a178ab978ebc71633404fc10e49464a"
+    },
+    {
+      "kind": "call",
+      "id": "104cb7b7-fce3-4647-8a6b-4515dd8e1ee7",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "104cb7b7-fce3-4647-8a6b-4515dd8e1ee7"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "104cb7b7-fce3-4647-8a6b-4515dd8e1ee7"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "104cb7b7-fce3-4647-8a6b-4515dd8e1ee7"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "b664a35ae9cda6a1cfa843ccb04d3e36ce9548e2f077fe1ce947799a5bc5e289",
+      "result": {
+        "mappingId": 8
+      },
+      "sequence": 22,
+      "hash": "5fa7b618f22b889b19d9e512ec6effcc4a487504755d7dfe19f244600110f625"
+    },
+    {
+      "kind": "call",
+      "id": "9cdf8b31-a3d1-4ff4-b8e0-057da5910297",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "9cdf8b31-a3d1-4ff4-b8e0-057da5910297"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "9cdf8b31-a3d1-4ff4-b8e0-057da5910297"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "9cdf8b31-a3d1-4ff4-b8e0-057da5910297"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "52b61db41d7777fbcf60d2f737fa6bd401c611641c8d7916b970dcfb1d398bc9",
+      "result": {
+        "mappingId": 9
+      },
+      "sequence": 23,
+      "hash": "6851dac1ca4a752e6aa05d638d6e1d6c8b4bbf1e05ad527ad3c9bb3ae77a3af6"
+    },
+    {
+      "kind": "call",
+      "id": "ade829a6-398c-408e-97ec-8098d5a1d272",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "ade829a6-398c-408e-97ec-8098d5a1d272"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "ade829a6-398c-408e-97ec-8098d5a1d272"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "ade829a6-398c-408e-97ec-8098d5a1d272"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "fe786d0e0ad746042959fb5c1e94c0b3b6bcf0b6e3f1dabe80551aaa9eee6a13",
+      "result": {
+        "mappingId": 10
+      },
+      "sequence": 24,
+      "hash": "fefbb4db1327364f275fada8821229417ef11ebf0d2b0fe885c628f72b4283b0"
+    },
+    {
+      "kind": "call",
+      "id": "4ffbbfd1-2990-48ec-b878-b9ec2de6ff2b",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "4ffbbfd1-2990-48ec-b878-b9ec2de6ff2b"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "4ffbbfd1-2990-48ec-b878-b9ec2de6ff2b"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "4ffbbfd1-2990-48ec-b878-b9ec2de6ff2b"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "f7dbb0090673ad54f8ba69207ebcedbac7a374e7832080e10307f7fa2845da78",
+      "result": {
+        "mappingId": 11
+      },
+      "sequence": 25,
+      "hash": "06491ce7527bc306a8d506970c701671b6987594e0e3be9df680fcc634248958"
+    },
+    {
+      "kind": "call",
+      "id": "66efa3b4-893c-4714-9a3d-19f774c5d745",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "66efa3b4-893c-4714-9a3d-19f774c5d745"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "66efa3b4-893c-4714-9a3d-19f774c5d745"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "66efa3b4-893c-4714-9a3d-19f774c5d745"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "e4c2a75307f946a5fc9437c3fa64190267f0b550acd340c92c00dee8c3554679",
+      "result": {
+        "mappingId": 12
+      },
+      "sequence": 26,
+      "hash": "ff8df4d3d904f54473cdb9b5b0ac250187109b98132a67c8c7e5fec15c00ca94"
+    },
+    {
+      "kind": "call",
+      "id": "6102b179-1d23-47b1-8b70-6fc00d92c4c0",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "6102b179-1d23-47b1-8b70-6fc00d92c4c0"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "6102b179-1d23-47b1-8b70-6fc00d92c4c0"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "6102b179-1d23-47b1-8b70-6fc00d92c4c0"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "2128ef435a7ae5f86380f0b469828507e70efc5899a65e0c7b9cf083e002cc4c",
+      "result": {
+        "mappingId": 13
+      },
+      "sequence": 27,
+      "hash": "d4f42fec15f2a2a3357722dabc47d318115e6613ff81e8f07c08f7aaa6a1edae"
+    },
+    {
+      "kind": "call",
+      "id": "13238eff-cbda-4e6c-affb-6f37b0de6333",
+      "request": {
+        "actor": "Annotator",
+        "action": "annotate",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "13238eff-cbda-4e6c-affb-6f37b0de6333"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "annotate",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "13238eff-cbda-4e6c-affb-6f37b0de6333"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "13238eff-cbda-4e6c-affb-6f37b0de6333"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "resultHash": "3a479a7c8174e4f99403ddbc09b52564c06712569210437856354dd63f049a69",
+      "result": {
+        "mappingId": 14
+      },
+      "sequence": 28,
+      "hash": "a257f3c590593ca9fb7542eda28e7742ba95c48253718ca2e716495471b515f3"
+    },
+    {
+      "kind": "call",
+      "id": "df95eb0e-f459-417d-a382-de1c258ceb8c",
+      "request": {
+        "actor": "Annotator",
+        "action": "finish_annotations",
+        "parameters": {
+          "job": "job-54115464"
+        },
+        "id": "df95eb0e-f459-417d-a382-de1c258ceb8c"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "e99759f8a6edf68fd4f1fef1f53c818cbf36119410e0c8c43420165e76a7048d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "30cdbf72ccb3916a4166ace7c570f27f93f95a3f2ad9afccc97dbe8087f906b5",
+        "request": {
+          "actor": "Annotator",
+          "action": "finish_annotations",
+          "parameters": {
+            "job": "job-54115464"
+          },
+          "id": "df95eb0e-f459-417d-a382-de1c258ceb8c"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "df95eb0e-f459-417d-a382-de1c258ceb8c"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Annotator",
+              "Annotating"
+            ],
+            [
+              "Annotator",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Reader"
+            ],
+            [
+              "Coder",
+              "Submitter"
+            ],
+            [
+              "Coder",
+              "Writer"
+            ]
+          ],
+          "Can": [],
+          "Provenance": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Writer"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Submitter"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Annotating"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Coder",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Annotator",
+            "Reader"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-6e9ee923",
+            "job_state",
+            "current"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "job-54115464",
+            "job_state",
+            "current"
+          ]
+        }
+      ],
+      "committedInputHash": "2ff217161c31eee923459b913b713b80e0cf2af40c75d5e251d3863672534aa3",
+      "resultHash": "341969664e719efb384f11ed64220de7ebd5ce2c68ba10dc722c89a8fef02dd2",
+      "result": {
+        "state": "current",
+        "count": 7
+      },
+      "sequence": 29,
+      "hash": "2628ef331fcbd55101cbad47b3e611817b701dc53c195aadb2c3d5ce5ecd0178"
+    }
+  ],
+  "id": "acedb69f131621d8643818047bed48c79c0150197ff3e4c21d69accd85ad23aa"
+}

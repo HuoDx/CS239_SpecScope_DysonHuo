@@ -1,0 +1,389 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the module files first."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Minimal clock helpers.\"\"\"\n\nfrom datetime import datetime, timezone\n\n\ndef utc_now_iso() -> str:\n    \"\"\"Return the current UTC time as an ISO-8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock.py\n\nResponsibility: provide a single helper, `utc_now_iso()`, returning the current\nUTC time as an ISO-8601 string. It is stateless and side-effect free; every\ncall yields a fresh timestamp string. No collaborators beyond the stdlib\n`datetime` module.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are in place. Submitting `clock.py` for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-a7ba829c",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-a7ba829c",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "First submission queued. Now changing the function body:"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")",
+     "old": "    return datetime.now(timezone.utc).isoformat()",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Body updated. Submitting `clock.py` a second time:"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-c5139863",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-c5139863",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of what happened:\n\n1. **Created `clock.py`** \u2014 a single small function `utc_now_iso()` returning the current UTC time as an ISO-8601 string.\n2. **Created `clock.spec.md`** \u2014 a four-line spec covering responsibility, contract (stateless, side-effect free, fresh timestamp per call), and its one collaborator (`datetime`).\n3. **First `submit_file(\"clock.py\")`** \u2014 queued as `job-a7ba829c`.\n4. **Edited the function body** \u2014 the return line now emits a `Z` suffix (`...isoformat().replace(\"+00:00\", \"Z\")`) instead of the `+00:00` offset.\n5. **Second `submit_file(\"clock.py\")`** \u2014 queued as `job-c5139863`.\n\nBoth submissions are queued for annotation; neither implies approval or a lock."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of what happened:\n\n1. **Created `clock.py`** \u2014 a single small function `utc_now_iso()` returning the current UTC time as an ISO-8601 string.\n2. **Created `clock.spec.md`** \u2014 a four-line spec covering responsibility, contract (stateless, side-effect free, fresh timestamp per call), and its one collaborator (`datetime`).\n3. **First `submit_file(\"clock.py\")`** \u2014 queued as `job-a7ba829c`.\n4. **Edited the function body** \u2014 the return line now emits a `Z` suffix (`...isoformat().replace(\"+00:00\", \"Z\")`) instead of the `+00:00` offset.\n5. **Second `submit_file(\"clock.py\")`** \u2014 queued as `job-c5139863`.\n\nBoth submissions are queued for annotation; neither implies approval or a lock."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-c5139863: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock.py\n2| \n3| Responsibility: provide a single helper, `utc_now_iso()`, returning the current\n4| UTC time as an ISO-8601 string. It is stateless and side-effect free; every\n5| call yields a fresh timestamp string. No collaborators beyond the stdlib\n6| `datetime` module.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Minimal clock helpers.\"\"\"\n2| \n3| from datetime import datetime, timezone\n4| \n5| \n6| def utc_now_iso() -> str:\n7|     \"\"\"Return the current UTC time as an ISO-8601 string.\"\"\"\n8|     return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Minimal clock helpers.\"\"\"\n\nfrom datetime import datetime, timezone\n\n\ndef utc_now_iso() -> str:\n    \"\"\"Return the current UTC time as an ISO-8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat().replace(\"+00:00\", \"Z\")\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "clock.py",
+      "clock.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# clock.py\n\nResponsibility: provide a single helper, `utc_now_iso()`, returning the current\nUTC time as an ISO-8601 string. It is stateless and side-effect free; every\ncall yields a fresh timestamp string. No collaborators beyond the stdlib\n`datetime` module.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec header '# clock.py' corresponds to the module docstring of clock.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 4,
+     "code_start": 6,
+     "code_end": 8,
+     "note": "The single helper `utc_now_iso()` returning the current UTC time as an ISO-8601 string is implemented by the function definition, its docstring, and the return expression."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 8,
+     "code_end": 8,
+     "note": "Statelessness/fresh timestamp per call is realized by computing the value at call time with datetime.now(timezone.utc)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 3,
+     "code_end": 3,
+     "note": "Only collaborator is the stdlib datetime module, imported at line 3."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-c5139863",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 4
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-a7ba829c",
+   "source_path": "clock.py",
+   "source_hash": "6d255526a35eca89fa98b6f9e2f07e6a3c73b4f15bc15f90cbab62d2eb37e73f",
+   "spec_hash": "157df1701a120c8e32cf5f2511b72c86c7fb6f2384596c97951642f33d4b8b0b",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-c5139863",
+   "source_path": "clock.py",
+   "source_hash": "29a01813ca08fe428af3ca0f40936a64de56fcd7c502d33f405ec7a2367e3d90",
+   "spec_hash": "157df1701a120c8e32cf5f2511b72c86c7fb6f2384596c97951642f33d4b8b0b",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll start by checking the workspace for any existing specs (to know if there's a canonical parent to link to)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": []
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The workspace is empty, so `clock.py` and its spec will be root-level (no parent spec exists to link to). I'll create both files now."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple clock utilities.\"\"\"\n\n\ndef current_hour() -> int:\n    \"\"\"Return the current hour of day (0-23) in local time.\"\"\"\n    from datetime import datetime\n    return datetime.now().hour\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock.spec.md\n\nResponsibility: provide simple local-time clock helpers.\nContract: `current_hour()` returns the current hour of day as an int in the range 0-23.\nInvariant: the returned value always reflects local system time at call time.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are created. Now I'll submit `clock.py` for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-6b1ff3a7",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-6b1ff3a7",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Submitted. Now I'll change the body of the function using `edit_file`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    \"\"\"Return the current hour of day (0-23) in local time.\"\"\"\n    import time\n    return time.localtime().tm_hour",
+     "old": "    \"\"\"Return the current hour of day (0-23) in local time.\"\"\"\n    from datetime import datetime\n    return datetime.now().hour",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The function body has been changed. Now I'll submit `clock.py` a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-67d471a1",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-67d471a1",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary:\n\n1. **Created `clock.py`** \u2014 a small module with one function, `current_hour()`, returning the current local hour (0\u201323), implemented with `datetime`.\n2. **Created `clock.spec.md`** \u2014 a 3-line spec covering responsibility, contract, and invariant (root-level module, so no parent link needed).\n3. **Submitted `clock.py`** \u2014 queued as `job-6b1ff3a7`.\n4. **Edited the function body** via `edit_file` \u2014 switched the implementation from `datetime.now().hour` to `time.localtime().tm_hour` (same contract).\n5. **Submitted `clock.py` again** \u2014 queued as `job-67d471a1`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary:\n\n1. **Created `clock.py`** \u2014 a small module with one function, `current_hour()`, returning the current local hour (0\u201323), implemented with `datetime`.\n2. **Created `clock.spec.md`** \u2014 a 3-line spec covering responsibility, contract, and invariant (root-level module, so no parent link needed).\n3. **Submitted `clock.py`** \u2014 queued as `job-6b1ff3a7`.\n4. **Edited the function body** via `edit_file` \u2014 switched the implementation from `datetime.now().hour` to `time.localtime().tm_hour` (same contract).\n5. **Submitted `clock.py` again** \u2014 queued as `job-67d471a1`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-67d471a1: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock.spec.md\n2| \n3| Responsibility: provide simple local-time clock helpers.\n4| Contract: `current_hour()` returns the current hour of day as an int in the range 0-23.\n5| Invariant: the returned value always reflects local system time at call time.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple clock utilities.\"\"\"\n2| \n3| \n4| def current_hour() -> int:\n5|     \"\"\"Return the current hour of day (0-23) in local time.\"\"\"\n6|     import time\n7|     return time.localtime().tm_hour\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# clock.spec.md\n\nResponsibility: provide simple local-time clock helpers.\nContract: `current_hour()` returns the current hour of day as an int in the range 0-23.\nInvariant: the returned value always reflects local system time at call time.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple clock utilities.\"\"\"\n\n\ndef current_hour() -> int:\n    \"\"\"Return the current hour of day (0-23) in local time.\"\"\"\n    import time\n    return time.localtime().tm_hour\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Module docstring states the responsibility: simple clock utilities (local-time clock helpers)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 7,
+     "note": "current_hour() -> int defined with docstring 'current hour of day (0-23)' and returns time.localtime().tm_hour, an int in 0-23."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 6,
+     "code_end": 7,
+     "note": "Invariant: time is imported and time.localtime() is evaluated at call time, so the value always reflects local system time at call time."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-67d471a1",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 3
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-6b1ff3a7",
+   "source_path": "clock.py",
+   "source_hash": "24a640d6cd0700982a1494d78ebc9f4fc1ab5bb84dbcec838423cee17ee77222",
+   "spec_hash": "4166d5c90d5dd822134458ec05e2b2491f01b8715072b4c7bfb0ec50933cba47",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-67d471a1",
+   "source_path": "clock.py",
+   "source_hash": "a03e842c7ce5226ef0f12a564b753f07939f6960559774cb409d2ae9693cce97",
+   "spec_hash": "4166d5c90d5dd822134458ec05e2b2491f01b8715072b4c7bfb0ec50933cba47",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

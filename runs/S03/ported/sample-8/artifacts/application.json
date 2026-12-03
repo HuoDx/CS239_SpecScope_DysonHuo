@@ -1,0 +1,403 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the source file and its spec, then proceed through the submission and edit steps."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple clock utilities.\"\"\"\n\nimport time\n\n\ndef now_seconds() -> float:\n    \"\"\"Return the current time as seconds since the Unix epoch.\"\"\"\n    return time.time()\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock\n\nResponsibility: provide a minimal time-reading helper.\nContract: `now_seconds()` returns the current time as a `float` of seconds since the Unix epoch.\nInvariant: the function is side-effect free and never raises under normal conditions.\nCollaboration: delegates to the standard library `time` module.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files created. Now submitting clock.py for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-3d2e7b2a",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-3d2e7b2a",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    return time.time_ns() / 1e9",
+     "old": "    return time.time()",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-4994629b",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-4994629b",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of steps:\n\n1. **Created `clock.py`** \u2014 a module with one small function, `now_seconds()`, returning seconds since the Unix epoch.\n2. **Created `clock.spec.md`** \u2014 a 4-line spec covering responsibility, contract, invariants, and collaboration with `time`.\n3. **First submission** \u2014 `submit_file(\"clock.py\")` queued as `job-3d2e7b2a`.\n4. **Edited the function body** \u2014 changed `return time.time()` to `return time.time_ns() / 1e9` via `edit_file` (same contract, higher-resolution implementation, so the spec remains accurate).\n5. **Second submission** \u2014 `submit_file(\"clock.py\")` queued as `job-4994629b`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of steps:\n\n1. **Created `clock.py`** \u2014 a module with one small function, `now_seconds()`, returning seconds since the Unix epoch.\n2. **Created `clock.spec.md`** \u2014 a 4-line spec covering responsibility, contract, invariants, and collaboration with `time`.\n3. **First submission** \u2014 `submit_file(\"clock.py\")` queued as `job-3d2e7b2a`.\n4. **Edited the function body** \u2014 changed `return time.time()` to `return time.time_ns() / 1e9` via `edit_file` (same contract, higher-resolution implementation, so the spec remains accurate).\n5. **Second submission** \u2014 `submit_file(\"clock.py\")` queued as `job-4994629b`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-4994629b: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock\n2| \n3| Responsibility: provide a minimal time-reading helper.\n4| Contract: `now_seconds()` returns the current time as a `float` of seconds since the Unix epoch.\n5| Invariant: the function is side-effect free and never raises under normal conditions.\n6| Collaboration: delegates to the standard library `time` module.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple clock utilities.\"\"\"\n2| \n3| import time\n4| \n5| \n6| def now_seconds() -> float:\n7|     \"\"\"Return the current time as seconds since the Unix epoch.\"\"\"\n8|     return time.time_ns() / 1e9\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "clock.py",
+      "clock.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple clock utilities.\"\"\"\n\nimport time\n\n\ndef now_seconds() -> float:\n    \"\"\"Return the current time as seconds since the Unix epoch.\"\"\"\n    return time.time_ns() / 1e9\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title `# clock` corresponds to the module docstring declaring the clock module."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 6,
+     "code_end": 7,
+     "note": "Responsibility (minimal time-reading helper) is realized by the single `now_seconds` helper and its docstring."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 6,
+     "code_end": 8,
+     "note": "Contract: `now_seconds() -> float` signature and body returning epoch seconds as a float (time.time_ns()/1e9)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 8,
+     "code_end": 8,
+     "note": "Invariant: the body is a single side-effect-free expression return with no explicit raises."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 3,
+     "code_end": 3,
+     "note": "Collaboration: the standard library `time` module is imported."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 8,
+     "code_end": 8,
+     "note": "Collaboration: the value is obtained by delegating to `time.time_ns()` from the stdlib time module."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-4994629b",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 6
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-3d2e7b2a",
+   "source_path": "clock.py",
+   "source_hash": "e7f03319d9cbe396b6a387ea062cbaaa736524cd9fbafd75ce11ed3f5f88f798",
+   "spec_hash": "c86659bc95e0216b72ee8e20fe2b5c9d2a432b4d4efd61f70bb7925f2609e0ec",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-4994629b",
+   "source_path": "clock.py",
+   "source_hash": "31b79fb4acd6a62311115a20027e80fbbc4e9415194a211e49cd3f049419444d",
+   "spec_hash": "c86659bc95e0216b72ee8e20fe2b5c9d2a432b4d4efd61f70bb7925f2609e0ec",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

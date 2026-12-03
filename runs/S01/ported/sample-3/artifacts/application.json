@@ -1,0 +1,411 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a counter module. Create counter.py with one small function and counter.spec.md describing it in two to four lines, then call submit_file on counter.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the counter module and its spec, then submit it for annotation."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Counter module: a single small counting helper.\"\"\"\n\n\ndef increment(value):\n    \"\"\"Return ``value`` incremented by one.\n\n    Pure function: does not mutate its argument or any module state.\n    \"\"\"\n    return value + 1\n",
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# counter.spec.md\n\n**Responsibility:** Provide a minimal counting helper via `increment(value)`.\n**Contract:** Accepts a number and returns that number plus one; the argument is never mutated.\n**Invariants:** The module holds no state; `increment` is pure and always returns exactly `value + 1`.\n",
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are in place. Now submitting the source file for annotation:"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-dacb2b51",
+    "source": "counter.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-dacb2b51",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary:\n\n- **counter.py** \u2014 one small function, `increment(value)`, which returns `value + 1`; pure and stateless.\n- **counter.spec.md** \u2014 3-line spec covering responsibility, contract, and invariants.\n- **Submitted** `counter.py` for annotation (job `job-dacb2b51`, queued)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary:\n\n- **counter.py** \u2014 one small function, `increment(value)`, which returns `value + 1`; pure and stateless.\n- **counter.spec.md** \u2014 3-line spec covering responsibility, contract, and invariants.\n- **Submitted** `counter.py` for annotation (job `job-dacb2b51`, queued)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-dacb2b51: map `counter.py` to `counter.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # counter.spec.md\n2| \n3| **Responsibility:** Provide a minimal counting helper via `increment(value)`.\n4| **Contract:** Accepts a number and returns that number plus one; the argument is never mutated.\n5| **Invariants:** The module holds no state; `increment` is pure and always returns exactly `value + 1`.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Counter module: a single small counting helper.\"\"\"\n2| \n3| \n4| def increment(value):\n5|     \"\"\"Return ``value`` incremented by one.\n6| \n7|     Pure function: does not mutate its argument or any module state.\n8|     \"\"\"\n9|     return value + 1\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "counter.py",
+      "counter.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Counter module: a single small counting helper.\"\"\"\n\n\ndef increment(value):\n    \"\"\"Return ``value`` incremented by one.\n\n    Pure function: does not mutate its argument or any module state.\n    \"\"\"\n    return value + 1\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# counter.spec.md\n\n**Responsibility:** Provide a minimal counting helper via `increment(value)`.\n**Contract:** Accepts a number and returns that number plus one; the argument is never mutated.\n**Invariants:** The module holds no state; `increment` is pure and always returns exactly `value + 1`.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title names the counter module; source module docstring at line 1 introduces the same module."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Responsibility 'minimal counting helper' corresponds to module docstring 'a single small counting helper'."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "Responsibility names the helper entry point `increment(value)`, defined here with a single parameter."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 5,
+     "code_end": 8,
+     "note": "Function docstring states it returns value incremented by one and does not mutate its argument (contract)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 9,
+     "code_end": 9,
+     "note": "Implementation of the contract: returns the argument plus one."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 1,
+     "code_end": 3,
+     "note": "Module level contains only a docstring and blank lines: no module state is declared or stored."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 4,
+     "code_end": 8,
+     "note": "Function definition and docstring declare purity: no mutation of argument or module state."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 7
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 9,
+     "code_end": 9,
+     "note": "Only return path yields exactly `value + 1`, satisfying the invariant on the returned value."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 8
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-dacb2b51",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 8
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-dacb2b51",
+   "source_path": "counter.py",
+   "source_hash": "9a072d94804a490fce3238b5bf28c7f398846ea7b3ca22cdd71eaaedf44db096",
+   "spec_hash": "9618472d1d9b4a0a29b422d8b2d4912b211d5604b2fd383ed16cce131c3e44bc",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

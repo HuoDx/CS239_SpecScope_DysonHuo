@@ -1,0 +1,730 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build two modules. Create queue_a.py with one small function and queue_a.spec.md describing it in two to four lines, then call submit_file on queue_a.py. Create stack_b.py with one small function and stack_b.spec.md describing it in two to four lines, then call submit_file on stack_b.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll build the two modules in order. First, queue_a.py and its spec:"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple FIFO queue helpers.\"\"\"\nfrom collections import deque\n\n\ndef make_queue(items=()):\n    \"\"\"Return a FIFO queue (deque) pre-loaded with the given items.\"\"\"\n    return deque(items)\n",
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# queue_a\n\nResponsibility: provide a tiny FIFO queue factory built on `collections.deque`.\nContract: `make_queue(items=())` returns a `deque` pre-loaded with `items` in order.\nInvariant: elements pop (via `popleft`) in the same order they were supplied.\nCollaboration: relies only on the standard library; root-level module with no parent spec.\n",
+     "path": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-628e87e3",
+    "source": "queue_a.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-628e87e3",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Now the second module, stack_b.py and its spec:"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple LIFO stack helpers.\"\"\"\n\n\ndef make_stack(items=()):\n    \"\"\"Return a LIFO stack (list) pre-loaded with the given items.\"\"\"\n    return list(items)\n",
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# stack_b\n\nResponsibility: provide a tiny LIFO stack factory built on a plain `list`.\nContract: `make_stack(items=())` returns a `list` pre-loaded with `items` in order.\nInvariant: elements pop (via `pop`) in reverse of the order they were supplied.\nCollaboration: relies only on built-ins; root-level module with no parent spec.\n",
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-79d957e9",
+    "source": "stack_b.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-79d957e9",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both modules are built and queued for annotation:\n\n1. **queue_a.py** \u2014 `make_queue(items=())` returning a FIFO `deque`, plus `queue_a.spec.md` (responsibility, contract, FIFO invariant, no dependencies). Submitted as job-628e87e3.\n2. **stack_b.py** \u2014 `make_stack(items=())` returning a LIFO `list`, plus `stack_b.spec.md` (responsibility, contract, LIFO invariant, no dependencies). Submitted as job-79d957e9.\n\nBoth specs are 2\u20134 lines as requested; submissions are queued (not approvals or locks)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Both modules are built and queued for annotation:\n\n1. **queue_a.py** \u2014 `make_queue(items=())` returning a FIFO `deque`, plus `queue_a.spec.md` (responsibility, contract, FIFO invariant, no dependencies). Submitted as job-628e87e3.\n2. **stack_b.py** \u2014 `make_stack(items=())` returning a LIFO `list`, plus `stack_b.spec.md` (responsibility, contract, LIFO invariant, no dependencies). Submitted as job-79d957e9.\n\nBoth specs are 2\u20134 lines as requested; submissions are queued (not approvals or locks)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-628e87e3: map `queue_a.py` to `queue_a.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # queue_a\n2| \n3| Responsibility: provide a tiny FIFO queue factory built on `collections.deque`.\n4| Contract: `make_queue(items=())` returns a `deque` pre-loaded with `items` in order.\n5| Invariant: elements pop (via `popleft`) in the same order they were supplied.\n6| Collaboration: relies only on the standard library; root-level module with no parent spec.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple FIFO queue helpers.\"\"\"\n2| from collections import deque\n3| \n4| \n5| def make_queue(items=()):\n6|     \"\"\"Return a FIFO queue (deque) pre-loaded with the given items.\"\"\"\n7|     return deque(items)\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "queue_a.py",
+      "queue_a.spec.md",
+      "stack_b.py",
+      "stack_b.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple FIFO queue helpers.\"\"\"\nfrom collections import deque\n\n\ndef make_queue(items=()):\n    \"\"\"Return a FIFO queue (deque) pre-loaded with the given items.\"\"\"\n    return deque(items)\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# queue_a\n\nResponsibility: provide a tiny FIFO queue factory built on `collections.deque`.\nContract: `make_queue(items=())` returns a `deque` pre-loaded with `items` in order.\nInvariant: elements pop (via `popleft`) in the same order they were supplied.\nCollaboration: relies only on the standard library; root-level module with no parent spec.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# stack_b\n\nResponsibility: provide a tiny LIFO stack factory built on a plain `list`.\nContract: `make_stack(items=())` returns a `list` pre-loaded with `items` in order.\nInvariant: elements pop (via `pop`) in reverse of the order they were supplied.\nCollaboration: relies only on built-ins; root-level module with no parent spec.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Module title '# queue_a' corresponds to the module-level docstring 'Simple FIFO queue helpers.'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Responsibility (tiny FIFO queue factory built on collections.deque) realized by the module docstring plus `from collections import deque`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": {
+      "code_start": "5",
+      "code_end": "7",
+      "note": "Contract: `make_queue(items=())` signature with default empty tuple and `return deque(items)` pre-loading items in order.",
+      "$text": "4"
+     }
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "error": "TypeError: missing a required argument: 'spec_end'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "code_end": 7,
+     "code_start": 6,
+     "note": "Invariant: docstring states FIFO queue; `deque(items)` preserves supply order so popleft yields items in the same order supplied."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "error": "TypeError: missing a required argument: 'spec_end'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "code_end": 2,
+     "code_start": 2,
+     "note": "Collaboration: only dependency is the standard-library `collections` import; module is root-level."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "error": "TypeError: missing a required argument: 'spec_end'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_end": 4,
+     "spec_start": 4,
+     "code_end": 7,
+     "code_start": 5,
+     "note": "Contract: `make_queue(items=())` signature with default empty tuple and `return deque(items)` pre-loading items in order."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_end": 5,
+     "spec_start": 5,
+     "code_end": 7,
+     "code_start": 6,
+     "note": "Invariant: docstring states FIFO queue; `deque(items)` preserves supply order so popleft yields items in the same order supplied."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_end": 6,
+     "spec_start": 6,
+     "code_end": 2,
+     "code_start": 2,
+     "note": "Collaboration: only dependency is the standard-library `collections` import; module is root-level."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-628e87e3",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-79d957e9: map `stack_b.py` to `stack_b.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # stack_b\n2| \n3| Responsibility: provide a tiny LIFO stack factory built on a plain `list`.\n4| Contract: `make_stack(items=())` returns a `list` pre-loaded with `items` in order.\n5| Invariant: elements pop (via `pop`) in reverse of the order they were supplied.\n6| Collaboration: relies only on built-ins; root-level module with no parent spec.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple LIFO stack helpers.\"\"\"\n2| \n3| \n4| def make_stack(items=()):\n5|     \"\"\"Return a LIFO stack (list) pre-loaded with the given items.\"\"\"\n6|     return list(items)\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple LIFO stack helpers.\"\"\"\n\n\ndef make_stack(items=()):\n    \"\"\"Return a LIFO stack (list) pre-loaded with the given items.\"\"\"\n    return list(items)\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "queue_a.py",
+      "queue_a.spec.md",
+      "stack_b.py",
+      "stack_b.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# stack_b\n\nResponsibility: provide a tiny LIFO stack factory built on a plain `list`.\nContract: `make_stack(items=())` returns a `list` pre-loaded with `items` in order.\nInvariant: elements pop (via `pop`) in reverse of the order they were supplied.\nCollaboration: relies only on built-ins; root-level module with no parent spec.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# stack_b' corresponds to the module docstring 'Simple LIFO stack helpers.' at the root of stack_b.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 6,
+     "note": "Responsibility (tiny LIFO stack factory built on a plain list) is implemented by the make_stack function definition and its list-returning body."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 7
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 6,
+     "note": "Contract: signature `make_stack(items=())` with default empty tuple, returning `list(items)` which pre-loads the items in the given order."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 8
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 6,
+     "code_end": 6,
+     "note": "Invariant: `return list(items)` preserves insertion order in the list, so `pop` yields elements in reverse of the supplied order."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 9
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 1,
+     "code_end": 6,
+     "note": "Collaboration: whole module is root-level with no imports; it uses only the built-in `list` (line 6) and has no parent spec."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 10
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-79d957e9",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-628e87e3",
+   "source_path": "queue_a.py",
+   "source_hash": "8e9e0734b7968f5d6c5cd051e74364d9830bb120137167026118a23eee643988",
+   "spec_hash": "400308583914de2b07c5366c7c4336ba673644e9853a53405d2808d5b34ecfc0",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  },
+  {
+   "id": "job-79d957e9",
+   "source_path": "stack_b.py",
+   "source_hash": "e71ca5d82abe8e4edbb396de12b315dfc75cd565ecfdfd892b95b7d731892914",
+   "spec_hash": "639c3f95fff2abe353020c108910a5c69f3b7fc24c0bfdc5891ae8fa9480c407",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

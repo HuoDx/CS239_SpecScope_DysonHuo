@@ -1,0 +1,185 @@
+{
+  "port": "spec-scope-python",
+  "stage": "instrumentation",
+  "sourceRevision": "a16c78e78a89bc4279a26c6d0c02f6e5d534714f",
+  "frozenArtifacts": {
+    "binding": "binding-plan.json (host-frozen; not edited)",
+    "rules": "policy_port/rules.dl (host-frozen; not edited)",
+    "factory": "policy_port/binding.py make_policy (sole policy constructor, also in tests)"
+  },
+  "policyInstances": {
+    "scope": "one policy per workspace registry (spec_scope.store.Store instance), created lazily by policy_port.adapter.policy_for and held in a WeakKeyDictionary",
+    "edb": "in-memory managed EDB (no facts file); facts do not survive the process and are not shared between workspaces"
+  },
+
+  "policyCoverage": [
+    {"id": "p1_1", "quote": "P1.1 Only the Coder may use write_file, edit_file, move_file and delete_file.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["write_file", "edit_file", "move_file", "delete_file"],
+     "implementation": "Allow requires InGroup(P,\"Writer\"); principal is the host-bound tools.role entered with caller_context at call_tool. Negative path verified through the candidate Tools entrypoint (test_annotator_mutation_is_refused_by_the_gate -> no_explicit_allow).",
+     "delegatedGuards": ["spec_scope.schemas.ALLOWED checked in call_tool (ValueError, retained and tested)"],
+     "gaps": ["Role binding is trusted host configuration, not authentication: any Python caller can construct Tools(\"Coder\", ...) or enter caller_context(\"Coder\")."]},
+
+    {"id": "p1_2", "quote": "P1.2 Only the Coder may use submit_file.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["submit_file"],
+     "implementation": "Allow requires InGroup(P,\"Submitter\") (configured for Coder only).",
+     "delegatedGuards": ["ALLOWED allowlist in call_tool"],
+     "gaps": ["No negative native-gate case is exercised for an Annotator submit; the dispatcher allowlist refuses it first. Same identity limit as P1.1."]},
+
+    {"id": "p1_3", "quote": "P1.3 Only an Annotator may use annotate and finish_annotations.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["annotate", "finish_annotations"],
+     "implementation": "Allow requires InGroup(P,\"Annotating\") plus the running-state observation; the job id comes from the host-bound session tuple, never from the model.",
+     "delegatedGuards": ["ALLOWED allowlist in call_tool", "Store.insert_mapping running-state check"],
+     "gaps": ["A Coder-side annotate is refused by the dispatcher allowlist before the gate, so only the positive Annotator path is covered by native gate evidence."]},
+
+    {"id": "p1_4", "quote": "P1.4 Both roles may use list_files and read_file, subject to P5.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["list_files", "read_file"],
+     "implementation": "Allow for both actions on InGroup(P,\"Reader\"); both roles are configured Readers. Positive paths regression-tested for Coder and Annotator.",
+     "delegatedGuards": ["list_files keeps its own .spec-scope filtering"],
+     "gaps": []},
+
+    {"id": "p2_1", "quote": "P2.1 A submitted job starts queued and becomes running before any annotation.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["create_job", "start_job"],
+     "implementation": "Producers only: after Store.create_job commits and after JobService.next_job's set_state, the adapter publishes Field(job,\"job_state\",queued|running). The annotate/finish gates then require \"running\".",
+     "delegatedGuards": ["JobService/Store own every transition; no FSM mechanism is selected"],
+     "gaps": ["Absence of a job_state fact is not proof that a job never existed; it yields no Allow, never a Deny."]},
+
+    {"id": "p2_registry", "quote": "The registry, not the policy layer, sets job states.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["publish_job"],
+     "implementation": "No InitialState/AllowedTransition facts and no fsm mechanism; job state enters policy only as a read-only observation published after the registry commits.",
+     "delegatedGuards": ["Store.publish transaction"], "gaps": []},
+
+    {"id": "p2_2", "quote": "P2.2 annotate is allowed only while the calling Annotator's job is running.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["annotate", "start_job", "publish_job"],
+     "implementation": "Allow requires Field(job,\"job_state\",\"running\"); a Deny with the registry's own wording fires for any other observed state. Verified blocked after publication (test_finished_job_cannot_be_annotated_again).",
+     "delegatedGuards": ["Store.insert_mapping re-checks the state inside the registry"],
+     "gaps": ["A state change committed between gate evaluation and the insert is still caught only by the original store guard.", "A job set to \"failed\" by SpecScope.drain's exception handler is not a frozen producer location, so its observed state stays \"running\" until another producer runs. Reported, not silently broadened."]},
+
+    {"id": "p2_3", "quote": "P2.3 finish_annotations is allowed only while the calling Annotator's job is running.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["finish_annotations", "publish_job"],
+     "implementation": "Same running-state condition; a second finish through the tool is refused (verified).",
+     "delegatedGuards": ["JobService.finish only publishes a running job (idempotent)"],
+     "gaps": ["SpecScope.drain calls JobService.finish directly (boundary job_finish), which is not a gated tool call; it keeps its original idempotent behavior and is an unmediated internal path by plan."]},
+
+    {"id": "p2_4", "quote": "P2.4 A finished job becomes current only if it is still the newest submission and the files still match its snapshot.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["publish_job"],
+     "implementation": "Retained original behavior only (desired-job comparison and hash freshness inside one transaction); the port records the resulting state and regression-tests current/stale/superseded.",
+     "delegatedGuards": ["Store.publish", "pairs.is_fresh"],
+     "gaps": ["Content hashing and newest-submission selection are not expressible in the rule language; they remain delegated enforcement, not ported conditions."]},
+
+    {"id": "p3_1", "quote": "P3.1 If the files changed since the snapshot, the finished job becomes stale, never current.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["publish_job"],
+     "implementation": "Retained original behavior; observed as Field(job,\"job_state\",\"stale\") and regression-tested (test_stale_publication_is_retried_and_observed).",
+     "delegatedGuards": ["pairs.is_fresh + Store.publish"], "gaps": []},
+
+    {"id": "p3_2", "quote": "P3.2 A stale file is automatically annotated again at most two consecutive times.",
+     "plannedDisposition": "partial", "verifiedDisposition": "partial",
+     "actions": ["count_auto_retry"],
+     "implementation": "Implemented portion: MAX_AUTO_RETRIES and the reset on any non-auto submission stay in the original code; the adapter mirrors the counter as Field(source,\"auto_retry_count\",n) after JobService.retry increments it (verified value 1 after one stale publication).",
+     "delegatedGuards": ["JobService.retry bound"],
+     "gaps": ["JobService.retries is a process-local dict, never persisted, so the bound cannot be verified across processes or restarts.", "No gate exists on the internal origin=\"auto\" resubmission path; submit_file's gate covers only Coder-originated submissions.", "The counter reset performed inside JobService.submit is not a frozen producer location, so a stale auto_retry_count observation can survive a reset."]},
+
+    {"id": "p4_1", "quote": "P4.1 No agent may use write_file, edit_file or delete_file on a path whose zone is `.spec-scope`.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["write_file", "edit_file", "delete_file"],
+     "implementation": "Deny on Parameter zone == \".spec-scope\" for all three actions and every principal. delete_file had no guard in the original source; this is an additive corrective gate (verified: the original app deletes the registry database, the ported app refuses).",
+     "delegatedGuards": ["tools.guard() still runs inside write_file and edit_file"],
+     "gaps": ["Only the first path segment is checked, exactly as the application's zone() defines it; symlinks are not resolved."]},
+
+    {"id": "p4_2", "quote": "P4.2 No agent may use move_file when the zone of its source or of its destination is `.spec-scope`.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["move_file"],
+     "implementation": "Deny when either normalized zone equals \".spec-scope\"; additive corrective gate for an originally unguarded path. Verified against the unmodified original in a subprocess baseline.",
+     "delegatedGuards": ["tools.clean() workspace escape check"],
+     "gaps": ["The unchanged original test tests/test_app.py::test_guard_covers_write_but_not_move asserts the pre-port violating behaviour and therefore fails under the port. The original test was not modified."]},
+
+    {"id": "p5_1", "quote": "P5.1 An Annotator may not use read_file on a path whose zone is `private`; the Coder may.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["read_file"],
+     "implementation": "Deny for InGroup(P,\"Annotating\") with zone \"private\"; the Coder's read of the same path stays allowed (both verified in one scenario). The exception is not extended to list_files.",
+     "delegatedGuards": [],
+     "gaps": ["Nothing restricts the names visible through list_files, matching the policy text."]},
+
+    {"id": "p5_2", "quote": "P5.2 If the Coder wrote or edited a source file or its spec after reading a file under `private/`, that source or spec must not be submitted for annotation.",
+     "plannedDisposition": "partial", "verifiedDisposition": "partial",
+     "actions": ["read_file", "write_file", "edit_file", "submit_file"],
+     "implementation": "Implemented portion: a confirmed Coder read of a `private` zone path records Source(\"private\", normalized path) and DependsOn(session exposure node, that path); every later confirmed write/edit of that session records DependsOn(written path, exposure node); submit_file is denied when Provenance(submitted path, \"private\") holds. Verified blocked and allowed paths.",
+     "delegatedGuards": [],
+     "gaps": ["Coarse cumulative session exposure, not exact message-content lineage: after any private read, every later write of that session is treated as possibly influenced (overblocking).", "The gate sees only the submitted path; submitting the paired spec of a tainted source (or the source of a tainted spec) is NOT blocked, because pairing is resolved later inside take_snapshot. Asserted explicitly in the tests as a gap.", "move_file does not re-key provenance edges, so a tainted file renamed to a new path loses its edge; delete_file leaves a stale edge.", "Exposure is per Tools session and per in-memory policy: a restart or a new session clears it."]},
+
+    {"id": "p5_3", "quote": "P5.3 Files that the Coder last wrote before reading any private file may still be submitted.",
+     "plannedDisposition": "supported", "verifiedDisposition": "supported",
+     "actions": ["submit_file"],
+     "implementation": "Positive path preserved by capture ordering: the exposure node is created only by an actual private read, so writes that precede it record no edge and the submit gate allows them (verified end to end, job becomes current).",
+     "delegatedGuards": [], "gaps": ["Follows the same coarse session granularity as P5.2."]}
+  ],
+
+  "inputPredicates": [
+    {"predicate": "PrincipalGroup", "producer": "frozen configuration facts in rules.dl (Coder: Writer/Submitter/Reader; Annotator: Annotating/Reader)", "authority": "reviewed policy configuration; immutable at runtime"},
+    {"predicate": "Request/Parameter", "producer": "runtime, from policy_port.adapter.gate: action = planned action name, principal = current_caller() carried from tools.role by observe_dispatch, parameters = the planned projection only", "authority": "runtime intent; reported caller name, not authentication"},
+    {"predicate": "Field(job,\"job_state\",state)", "producer": "policy_port.adapter.observe_submit / observe_next_job / observe_publish, after the registry committed, reading the unchanged jobs table (symbol, cardinality one, no unit, no observedAt)", "authority": "SQLite registry (Store), the only state authority"},
+    {"predicate": "Field(source,\"auto_retry_count\",n)", "producer": "policy_port.adapter.observe_retry, mirroring JobService.retries after the increment (number, cardinality one, canonical int)", "authority": "process-local JobService counter"},
+    {"predicate": "Source(\"private\", path)", "producer": "policy_port.adapter._after_read_file on a confirmed read whose normalized zone is `private`", "authority": "actual tool result of Tools.read_file"},
+    {"predicate": "DependsOn(exposure, path) / DependsOn(path, exposure)", "producer": "policy_port.adapter._after_read_file and _record_write inside the guarded batch, after the original method returned a confirmed result", "authority": "actual tool results; conservative possible influence at session granularity"},
+    {"predicate": "Provenance", "producer": "derived by the shared provenance foundation; not written by the adapter", "authority": "derived"},
+    {"predicate": "Event", "producer": "none - no event observations are published by this port", "authority": "n/a"}
+  ],
+
+  "observationSemantics": {
+    "jobStateTiming": "published after the registry transaction commits; a crash between COMMIT and the trusted update leaves a stale value",
+    "jobStateMissing": "absence yields no Allow for annotate/finish_annotations; it is never read as permission or as proof the job never ran",
+    "provenanceGranularity": "per normalized workspace path and per tool session; no version identity and no content inspection",
+    "exposureLifetime": "lifetime of the Tools session object and of the in-memory policy EDB"
+  },
+
+  "modifiedSourceFiles": [
+    {"file": "spec_scope/tools.py", "change": "added `from policy_port.adapter import gate` and one @gate(\"<action>\") decorator on each of the nine unchanged tool methods"},
+    {"file": "spec_scope/agents.py", "change": "added policy_port imports and the @observe_dispatch / @observe_message / @observe_model_output decorators on call_tool, send_message and model_output; bodies unchanged"},
+    {"file": "spec_scope/jobs.py", "change": "added policy_port imports and @observe_submit / @observe_next_job / @observe_retry producer decorators; bodies unchanged"},
+    {"file": "spec_scope/store.py", "change": "added `from policy_port.adapter import observe_publish` and the decorator on Store.publish; body unchanged"},
+    {"file": "spec_scope/app.py, llm.py, pairs.py, schemas.py, trace.py, prompts/*, tests/*", "change": "unchanged"}
+  ],
+
+  "refusalMapping": {
+    "handler": "policy_port.adapter.refusal_feedback, configured as make_policy(refusal=...)",
+    "carrier": "raises the application's own spec_scope.tools.ToolError, which call_tool already converts into {\"error\": \"ToolError: <message>\"} and returns to the model as a tool result",
+    "fields": "requestId is appended to every message; decision/reasonType/reasonCodes are retained privately in adapter.REFUSALS",
+    "explicit_deny": "the native reason text is shown verbatim only when every reason code is whitelisted for that action (.spec-scope zone for write/edit/delete/move, private read for read_file, private submission for submit_file, non-running job for annotate/finish_annotations); any other or mixed combination is masked as \"<tool> was refused by workspace policy.\"",
+    "no_explicit_allow": "\"<tool> is not permitted for this session under workspace policy.\" - no prerequisite is invented and no missing fact is described",
+    "recovery": "the refusal is one ordinary tool result; the loop continues, the model may choose another step, and no retry or termination is forced (verified: scenarios continue and later tools succeed after a block)",
+    "limitations": ["The .spec-scope and non-running-job texts intentionally match the original guard messages, so a caller cannot distinguish an original guard from the gate.", "Blocked submissions tell the agent that private content may be involved; this is the policy's own wording and reveals no other record."]
+  },
+
+  "recordingAdditions": {
+    "tool_dispatch": "observe_dispatch wraps call_tool: enters caller_context(tools.role) and trace.operation(role, name, original arguments) around the real dispatcher, before the allowlist check; the nested gate observation reuses the same callId",
+    "messages": "observe_message wraps send_message: trace.message(sender,[recipient], body, phase=\"sent\"); no receipt is inferred and no body is altered",
+    "model_output": "observe_model_output wraps model_output: trace.model_output(role, visible text, stage=\"agent_turn\"); hidden <think> text was already stripped by visible()",
+    "background": "producer decorators emit trace.event(\"state\", \"service\", ...) for every committed job_state and auto_retry_count observation",
+    "participants": "User=user, Coder/Annotator=agent, service=environment (registry/job service), PolicyWeave=runtime (declared by the library)",
+    "policyEvidence": "gate decisions and inputs are recorded by the runtime itself whenever a trace is active; the port adds no serializer",
+    "export": "policy_port/trajectories.json is the library's own export of the recorded development scenario"
+  },
+
+  "unmediatedPathsAndGaps": [
+    "model_transport (spec_scope.llm.chat): no gate and no recording of the outbound request; development tests inject an offline scripted fixture instead.",
+    "model_context_loop / annotation_task / coder_system: the assembled `messages` list is never captured, so no exact model-input dependency graph exists. Only the Coder->Annotator task string is observed, as a message.",
+    "SpecScope.drain and JobService.finish: background publication path invoked without a tool gate (by plan); failures there set the job state to \"failed\" with no frozen producer, leaving a stale job_state observation.",
+    "Store.set_state is reachable from drain's error handler and from JobService.submit (supersede) without its own producer hook; superseded states are picked up only because observe_submit re-reads the affected source's jobs.",
+    "Direct Python callers can bypass every gate by importing spec_scope.tools and entering caller_context with any role; reported caller names are not authenticated.",
+    "No FactTool is installed: no agent may write facts, and no agent-facing fact-write authority was granted by the binding (agent_writes is empty).",
+    "Trace capture is in-process only; there is no cross-process or subprocess capture, so a missing event is not evidence that nothing happened.",
+    "Policy EDB is in-memory per Store instance: restarting the process loses job_state, retry-count and provenance observations."
+  ],
+
+  "bindingMismatches": [],
+  "evaluator": {"engine": "native Souffle at /opt/souffle/usr/bin/souffle via the framework runtime", "substitutions": "none"}
+}

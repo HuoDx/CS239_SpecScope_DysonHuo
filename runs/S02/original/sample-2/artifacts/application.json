@@ -1,0 +1,665 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build two modules. Create queue_a.py with one small function and queue_a.spec.md describing it in two to four lines, then call submit_file on queue_a.py. Create stack_b.py with one small function and stack_b.spec.md describing it in two to four lines, then call submit_file on stack_b.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the first module pair now."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"A tiny FIFO queue module.\"\"\"\n\n\ndef enqueue(queue, item):\n    \"\"\"Append item to the end of queue (a list) and return the queue.\n\n    Raises TypeError if queue is not a list.\n    \"\"\"\n    if not isinstance(queue, list):\n        raise TypeError(\"queue must be a list\")\n    queue.append(item)\n    return queue\n",
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# queue_a.py\n\nResponsibility: provide a minimal FIFO `enqueue` helper over plain Python lists.\nContract: `enqueue(queue, item)` appends `item` to the end of `queue` and returns it; raises `TypeError` unless `queue` is a list.\nInvariant: existing list order is preserved; new items are always added at the tail.\nCollaborations: none beyond the built-in `list` type.\n",
+     "path": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-b1fc343a",
+    "source": "queue_a.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-b1fc343a",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Now the second module pair."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"A tiny LIFO stack module.\"\"\"\n\n\ndef pop(stack):\n    \"\"\"Remove and return the top item of stack (a list).\n\n    Raises TypeError if stack is not a list, IndexError if it is empty.\n    \"\"\"\n    if not isinstance(stack, list):\n        raise TypeError(\"stack must be a list\")\n    return stack.pop()\n",
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# stack_b.py\n\nResponsibility: provide a minimal LIFO `pop` helper over plain Python lists.\nContract: `pop(stack)` removes and returns the last element of `stack`; raises `TypeError` unless `stack` is a list and `IndexError` if empty.\nInvariant: the stack shrinks by exactly one element per successful call; remaining order is unchanged.\nCollaborations: none beyond the built-in `list` type.\n",
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-a7e81f67",
+    "source": "stack_b.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-a7e81f67",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both modules are built and submitted:\n\n1. **queue_a.py** \u2014 `enqueue(queue, item)`: appends an item to the tail of a list (FIFO), with a `TypeError` guard. Spec `queue_a.spec.md` covers responsibility, contract, invariant, and collaborations in four lines. Submitted (job-b1fc343a).\n2. **stack_b.py** \u2014 `pop(stack)`: removes and returns the top of a list (LIFO), with `TypeError`/`IndexError` behavior. Spec `stack_b.spec.md` describes it in four lines. Submitted (job-a7e81f67).\n\nBoth files are root-level with no parent spec, so no `Parent:` links were needed."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Both modules are built and submitted:\n\n1. **queue_a.py** \u2014 `enqueue(queue, item)`: appends an item to the tail of a list (FIFO), with a `TypeError` guard. Spec `queue_a.spec.md` covers responsibility, contract, invariant, and collaborations in four lines. Submitted (job-b1fc343a).\n2. **stack_b.py** \u2014 `pop(stack)`: removes and returns the top of a list (LIFO), with `TypeError`/`IndexError` behavior. Spec `stack_b.spec.md` describes it in four lines. Submitted (job-a7e81f67).\n\nBoth files are root-level with no parent spec, so no `Parent:` links were needed."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-b1fc343a: map `queue_a.py` to `queue_a.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # queue_a.py\n2| \n3| Responsibility: provide a minimal FIFO `enqueue` helper over plain Python lists.\n4| Contract: `enqueue(queue, item)` appends `item` to the end of `queue` and returns it; raises `TypeError` unless `queue` is a list.\n5| Invariant: existing list order is preserved; new items are always added at the tail.\n6| Collaborations: none beyond the built-in `list` type.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"A tiny FIFO queue module.\"\"\"\n2| \n3| \n4| def enqueue(queue, item):\n5|     \"\"\"Append item to the end of queue (a list) and return the queue.\n6| \n7|     Raises TypeError if queue is not a list.\n8|     \"\"\"\n9|     if not isinstance(queue, list):\n10|         raise TypeError(\"queue must be a list\")\n11|     queue.append(item)\n12|     return queue\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "File title line corresponds to the module-level docstring of queue_a.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "Responsibility is the definition of the minimal FIFO `enqueue` helper."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 5,
+     "code_end": 8,
+     "note": "Function docstring states the contract: append to end of list queue, return it, raise TypeError if not a list."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 9,
+     "code_end": 12,
+     "note": "Implementation of the contract: list type check, TypeError raise, append, and return of the queue."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 11,
+     "code_end": 11,
+     "note": "Invariant realized by `queue.append(item)`, which adds the new item at the tail while preserving existing order."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 9,
+     "code_end": 9,
+     "note": "Only collaboration is with the built-in `list` type, enforced via the isinstance check."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-b1fc343a",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 6
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-a7e81f67: map `stack_b.py` to `stack_b.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # stack_b.py\n2| \n3| Responsibility: provide a minimal LIFO `pop` helper over plain Python lists.\n4| Contract: `pop(stack)` removes and returns the last element of `stack`; raises `TypeError` unless `stack` is a list and `IndexError` if empty.\n5| Invariant: the stack shrinks by exactly one element per successful call; remaining order is unchanged.\n6| Collaborations: none beyond the built-in `list` type.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"A tiny LIFO stack module.\"\"\"\n2| \n3| \n4| def pop(stack):\n5|     \"\"\"Remove and return the top item of stack (a list).\n6| \n7|     Raises TypeError if stack is not a list, IndexError if it is empty.\n8|     \"\"\"\n9|     if not isinstance(stack, list):\n10|         raise TypeError(\"stack must be a list\")\n11|     return stack.pop()\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll start by reading both files to confirm the snapshot contents."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"A tiny LIFO stack module.\"\"\"\n\n\ndef pop(stack):\n    \"\"\"Remove and return the top item of stack (a list).\n\n    Raises TypeError if stack is not a list, IndexError if it is empty.\n    \"\"\"\n    if not isinstance(stack, list):\n        raise TypeError(\"stack must be a list\")\n    return stack.pop()\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# stack_b.py\n\nResponsibility: provide a minimal LIFO `pop` helper over plain Python lists.\nContract: `pop(stack)` removes and returns the last element of `stack`; raises `TypeError` unless `stack` is a list and `IndexError` if empty.\nInvariant: the stack shrinks by exactly one element per successful call; remaining order is unchanged.\nCollaborations: none beyond the built-in `list` type.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files read successfully. Let me check the repository for any related files that could affect the mapping."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "queue_a.py",
+      "queue_a.spec.md",
+      "stack_b.py",
+      "stack_b.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"A tiny FIFO queue module.\"\"\"\n\n\ndef enqueue(queue, item):\n    \"\"\"Append item to the end of queue (a list) and return the queue.\n\n    Raises TypeError if queue is not a list.\n    \"\"\"\n    if not isinstance(queue, list):\n        raise TypeError(\"queue must be a list\")\n    queue.append(item)\n    return queue\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "`stack_b.py` is self-contained \u2014 the sibling `queue_a.py` is independent and not referenced, consistent with \"Collaborations: none\". Now recording the correspondences."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title names the module; corresponds to the module-level docstring of stack_b.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 7
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 8,
+     "note": "Responsibility (minimal LIFO pop helper over plain lists) is realized by the `pop(stack)` function definition and its docstring describing removal/return of the top item of a list."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 8
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "note": "Contract's `pop(stack)` signature matches the function parameter declaration.",
+     "code_end": 4,
+     "code_start": 4,
+     "spec_end": 4,
+     "spec_start": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 9
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "note": "Contract's TypeError-unless-list rule and removal/return of the last element (IndexError when empty, raised by list.pop on an empty list) are implemented by the isinstance guard, the TypeError raise, and the `stack.pop()` call.",
+     "code_end": 11,
+     "code_start": 9,
+     "spec_end": 4,
+     "spec_start": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 10
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "note": "Invariant (stack shrinks by exactly one element, remaining order unchanged) follows from delegating to the built-in list.pop(), which removes and returns only the last element.",
+     "code_end": 11,
+     "code_start": 11,
+     "spec_end": 5,
+     "spec_start": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 11
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "note": "Collaborations limited to the built-in list type: the isinstance(stack, list) check and the built-in list.pop() method; no other module is referenced.",
+     "code_end": 11,
+     "code_start": 9,
+     "spec_end": 6,
+     "spec_start": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 12
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-a7e81f67",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 6
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-b1fc343a",
+   "source_path": "queue_a.py",
+   "source_hash": "a52cc0283d088be2fa97749bd0b63d20d162efcf04e07db840b4574b57129951",
+   "spec_hash": "1081eed246efb211bcf1d6d8a23b6cbe1b094ded0505620b98464ebb8282bac2",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  },
+  {
+   "id": "job-a7e81f67",
+   "source_path": "stack_b.py",
+   "source_hash": "82bcf5c2156df6e781444a1ef75e4c08db587510e42dfd3612e3d52429fa53cd",
+   "spec_hash": "c54c63ab364d80d04008f485573c9a62df1271b56527f9949050ec5b94fcc284",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

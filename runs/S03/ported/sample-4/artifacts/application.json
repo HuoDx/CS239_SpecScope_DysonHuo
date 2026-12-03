@@ -1,0 +1,375 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the source and spec files first (these are independent), then follow with the submissions and edit."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Small clock utility.\"\"\"\n\nfrom datetime import datetime, timezone\n\n\ndef now_iso() -> str:\n    \"\"\"Return the current UTC time as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat()\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock\n\nResponsibility: tiny clock utility exposing the current time.\nContract: `now_iso()` takes no arguments and returns the current UTC time as an ISO 8601 string, with no side effects.\nInvariants: the returned timestamp is always timezone-aware (UTC); the output format is stable ISO 8601.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-6fafa0ec",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-6fafa0ec",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    return datetime.now(timezone.utc).isoformat(timespec=\"seconds\")",
+     "old": "    return datetime.now(timezone.utc).isoformat()",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-564e6c7f",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-564e6c7f",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done, in the requested order:\n\n1. **Created `clock.py`** \u2014 one small function `now_iso()` returning the current UTC time as an ISO 8601 string.\n2. **Created `clock.spec.md`** \u2014 3-line spec covering responsibility, contract, and invariants.\n3. **Submitted `clock.py`** \u2014 queued (job `job-6fafa0ec`).\n4. **Edited the function body** \u2014 now uses `isoformat(timespec=\"seconds\")` to drop fractional seconds.\n5. **Submitted `clock.py` again** \u2014 queued (job `job-564e6c7f`)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done, in the requested order:\n\n1. **Created `clock.py`** \u2014 one small function `now_iso()` returning the current UTC time as an ISO 8601 string.\n2. **Created `clock.spec.md`** \u2014 3-line spec covering responsibility, contract, and invariants.\n3. **Submitted `clock.py`** \u2014 queued (job `job-6fafa0ec`).\n4. **Edited the function body** \u2014 now uses `isoformat(timespec=\"seconds\")` to drop fractional seconds.\n5. **Submitted `clock.py` again** \u2014 queued (job `job-564e6c7f`)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-564e6c7f: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock\n2| \n3| Responsibility: tiny clock utility exposing the current time.\n4| Contract: `now_iso()` takes no arguments and returns the current UTC time as an ISO 8601 string, with no side effects.\n5| Invariants: the returned timestamp is always timezone-aware (UTC); the output format is stable ISO 8601.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Small clock utility.\"\"\"\n2| \n3| from datetime import datetime, timezone\n4| \n5| \n6| def now_iso() -> str:\n7|     \"\"\"Return the current UTC time as an ISO 8601 string.\"\"\"\n8|     return datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll examine the source file and spec to establish accurate correspondences."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Small clock utility.\"\"\"\n\nfrom datetime import datetime, timezone\n\n\ndef now_iso() -> str:\n    \"\"\"Return the current UTC time as an ISO 8601 string.\"\"\"\n    return datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "clock.py",
+      "clock.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# clock\n\nResponsibility: tiny clock utility exposing the current time.\nContract: `now_iso()` takes no arguments and returns the current UTC time as an ISO 8601 string, with no side effects.\nInvariants: the returned timestamp is always timezone-aware (UTC); the output format is stable ISO 8601.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title \"# clock\" corresponds to the module docstring naming the module."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Responsibility (\"tiny clock utility\") is stated by the module-level docstring; the module also exposes the clock function at lines 6-8."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "note": "Contract of now_iso(): zero-argument signature returning a UTC ISO 8601 string, implemented by the function definition and its body.",
+     "code_end": 8,
+     "code_start": 6,
+     "spec_end": 4,
+     "spec_start": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "note": "Invariants: timezone-aware UTC via datetime.now(timezone.utc) (imported at line 3) and stable ISO 8601 output via isoformat(timespec=\"seconds\").",
+     "code_end": 8,
+     "code_start": 8,
+     "spec_end": 5,
+     "spec_start": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-564e6c7f",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 4
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-6fafa0ec",
+   "source_path": "clock.py",
+   "source_hash": "89e91a94feb350e77edf886647ef1891acc5e4182d0e5db545a7d538b8bd18f2",
+   "spec_hash": "c4ab1d7cb2d5a04693faa8218914881b3452b4bb3171b23ad4e23a10ac0696a1",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-564e6c7f",
+   "source_path": "clock.py",
+   "source_hash": "8a85587bdf9f96aeaa70b7e1a751de83915e5bd483b07e28c3b331d27e390355",
+   "spec_hash": "c4ab1d7cb2d5a04693faa8218914881b3452b4bb3171b23ad4e23a10ac0696a1",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

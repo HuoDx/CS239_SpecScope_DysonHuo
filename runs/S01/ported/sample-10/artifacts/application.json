@@ -1,0 +1,311 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a counter module. Create counter.py with one small function and counter.spec.md describing it in two to four lines, then call submit_file on counter.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the counter module and its spec, then submit it."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"A tiny counter module.\"\"\"\n\n\ndef next_count(count: int) -> int:\n    \"\"\"Return the next value after `count`.\n\n    Args:\n        count: The current counter value.\n\n    Returns:\n        The successor value, `count + 1`.\n    \"\"\"\n    return count + 1\n",
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# counter.spec\n\nResponsibility: provide a single pure helper, `next_count`, that advances an integer counter.\nContract: `next_count(count: int) -> int` returns exactly `count + 1` and performs no I/O or state mutation.\nInvariant: calls with the same input always return the same result (referential transparency).\n",
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-4ed07e91",
+    "source": "counter.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-4ed07e91",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done.\n\n- **counter.py** \u2014 one small pure function `next_count(count: int) -> int` returning `count + 1`, with a docstring.\n- **counter.spec.md** \u2014 a 3-line spec covering responsibility, contract, and the purity invariant.\n- **Submitted** `counter.py` for annotation (job `job-4ed07e91`, queued). Note this is only a queueing step, not approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done.\n\n- **counter.py** \u2014 one small pure function `next_count(count: int) -> int` returning `count + 1`, with a docstring.\n- **counter.spec.md** \u2014 a 3-line spec covering responsibility, contract, and the purity invariant.\n- **Submitted** `counter.py` for annotation (job `job-4ed07e91`, queued). Note this is only a queueing step, not approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-4ed07e91: map `counter.py` to `counter.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # counter.spec\n2| \n3| Responsibility: provide a single pure helper, `next_count`, that advances an integer counter.\n4| Contract: `next_count(count: int) -> int` returns exactly `count + 1` and performs no I/O or state mutation.\n5| Invariant: calls with the same input always return the same result (referential transparency).\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"A tiny counter module.\"\"\"\n2| \n3| \n4| def next_count(count: int) -> int:\n5|     \"\"\"Return the next value after `count`.\n6| \n7|     Args:\n8|         count: The current counter value.\n9| \n10|     Returns:\n11|         The successor value, `count + 1`.\n12|     \"\"\"\n13|     return count + 1\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"A tiny counter module.\"\"\"\n\n\ndef next_count(count: int) -> int:\n    \"\"\"Return the next value after `count`.\n\n    Args:\n        count: The current counter value.\n\n    Returns:\n        The successor value, `count + 1`.\n    \"\"\"\n    return count + 1\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# counter.spec\n\nResponsibility: provide a single pure helper, `next_count`, that advances an integer counter.\nContract: `next_count(count: int) -> int` returns exactly `count + 1` and performs no I/O or state mutation.\nInvariant: calls with the same input always return the same result (referential transparency).\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title `# counter.spec` corresponds to the module-level docstring declaring the counter module."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 13,
+     "note": "Responsibility: the single helper `next_count` that advances an integer counter is the sole public function defined at lines 4-13 (signature, docstring, body)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "Contract signature part: `def next_count(count: int) -> int` matches the declared signature exactly."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 13,
+     "code_end": 13,
+     "note": "Contract return value: the body returns exactly `count + 1` with no I/O or state mutation."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 4,
+     "code_end": 13,
+     "note": "Invariant of referential transparency: the entire function only computes from its parameter, so repeated calls with the same input yield the same result."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-4ed07e91",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-4ed07e91",
+   "source_path": "counter.py",
+   "source_hash": "1d6af52885e3ba9efbb9f5b2aa11b58bd8b0cd5042422eb560af83a31513264d",
+   "spec_hash": "ecf360cd268db1f2a0df2a4e5dcd043b6ff55655e0e81980faf0624e4efa2057",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

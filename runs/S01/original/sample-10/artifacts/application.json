@@ -1,0 +1,336 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a counter module. Create counter.py with one small function and counter.spec.md describing it in two to four lines, then call submit_file on counter.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the counter module and its spec, then submit it."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"A minimal counter module.\"\"\"\n\n\ndef count_up(start=0, step=1):\n    \"\"\"Return the next value in a counting sequence.\n\n    Args:\n        start: The current value of the counter (default 0).\n        step: The amount to increment by (default 1).\n\n    Returns:\n        The value ``start + step``.\n    \"\"\"\n    return start + step\n",
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# counter.spec.md\n\n**Responsibility:** Provide a single pure function for advancing a counter.\n**Contract:** `count_up(start=0, step=1)` returns `start + step` with no side effects.\n**Invariant:** The module holds no state; callers own the current count and pass it in.\n",
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-2e9f80e9",
+    "source": "counter.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-2e9f80e9",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of what was built:\n\n- **`counter.py`** \u2014 a stateless module with one function, `count_up(start=0, step=1)`, which returns `start + step`.\n- **`counter.spec.md`** \u2014 a 3-line spec covering responsibility, contract, and the statelessness invariant.\n- **`submit_file`** \u2014 `counter.py` was queued for annotation (job `job-2e9f80e9`). Note this only queues it; it's not an approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of what was built:\n\n- **`counter.py`** \u2014 a stateless module with one function, `count_up(start=0, step=1)`, which returns `start + step`.\n- **`counter.spec.md`** \u2014 a 3-line spec covering responsibility, contract, and the statelessness invariant.\n- **`submit_file`** \u2014 `counter.py` was queued for annotation (job `job-2e9f80e9`). Note this only queues it; it's not an approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-2e9f80e9: map `counter.py` to `counter.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # counter.spec.md\n2| \n3| **Responsibility:** Provide a single pure function for advancing a counter.\n4| **Contract:** `count_up(start=0, step=1)` returns `start + step` with no side effects.\n5| **Invariant:** The module holds no state; callers own the current count and pass it in.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"A minimal counter module.\"\"\"\n2| \n3| \n4| def count_up(start=0, step=1):\n5|     \"\"\"Return the next value in a counting sequence.\n6| \n7|     Args:\n8|         start: The current value of the counter (default 0).\n9|         step: The amount to increment by (default 1).\n10| \n11|     Returns:\n12|         The value ``start + step``.\n13|     \"\"\"\n14|     return start + step\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"A minimal counter module.\"\"\"\n\n\ndef count_up(start=0, step=1):\n    \"\"\"Return the next value in a counting sequence.\n\n    Args:\n        start: The current value of the counter (default 0).\n        step: The amount to increment by (default 1).\n\n    Returns:\n        The value ``start + step``.\n    \"\"\"\n    return start + step\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "counter.py",
+      "counter.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec file title corresponds to the module-level docstring of counter.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 14,
+     "note": "'A single pure function for advancing a counter' is implemented by the sole function count_up, which only computes and returns a value."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "Contract signature 'count_up(start=0, step=1)' matches the function definition with its default arguments."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 14,
+     "code_end": 14,
+     "note": "Contract body 'returns start + step' matches the single return statement with no side effects."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 11,
+     "code_end": 12,
+     "note": "Docstring 'Returns: The value ``start + step``' restates the contract's return value."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 7,
+     "code_end": 9,
+     "note": "Invariant that callers own the count and pass it in matches the Args docs describing 'start' as the current value of the counter supplied by the caller."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-2e9f80e9",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 6
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-2e9f80e9",
+   "source_path": "counter.py",
+   "source_hash": "1726d6fc1c2e08c11e5103d6efce7be2650b39a8ee08da4937c88236f22c87ec",
+   "spec_hash": "d450c2c65751abf811e0d0a59d57a1c2d3f253d1937408c4d9dd5fdfafd2ebbe",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

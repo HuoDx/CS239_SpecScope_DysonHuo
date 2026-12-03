@@ -1,0 +1,325 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a counter module. Create counter.py with one small function and counter.spec.md describing it in two to four lines, then call submit_file on counter.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "def increment(count):\n    \"\"\"Return the given counter value increased by one.\"\"\"\n    return count + 1\n",
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# counter\n\nMinimal counter step module.\n\n- Responsibility: expose one pure helper, `increment(count)`, that advances a counter.\n- Contract: accepts an int and returns `count + 1`; result depends only on the argument.\n- Invariant: no side effects, no mutation, no global state.\n",
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-cdc05144",
+    "source": "counter.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-cdc05144",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done:\n\n- **counter.py** \u2014 single pure function `increment(count)` that returns `count + 1`.\n- **counter.spec.md** \u2014 4-line spec covering responsibility, contract, and the no-side-effects invariant.\n- **submit_file** \u2014 `counter.py` queued for annotation (`job-cdc05144`)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done:\n\n- **counter.py** \u2014 single pure function `increment(count)` that returns `count + 1`.\n- **counter.spec.md** \u2014 4-line spec covering responsibility, contract, and the no-side-effects invariant.\n- **submit_file** \u2014 `counter.py` queued for annotation (`job-cdc05144`)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-cdc05144: map `counter.py` to `counter.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # counter\n2| \n3| Minimal counter step module.\n4| \n5| - Responsibility: expose one pure helper, `increment(count)`, that advances a counter.\n6| - Contract: accepts an int and returns `count + 1`; result depends only on the argument.\n7| - Invariant: no side effects, no mutation, no global state.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| def increment(count):\n2|     \"\"\"Return the given counter value increased by one.\"\"\"\n3|     return count + 1\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "counter.py",
+      "counter.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "def increment(count):\n    \"\"\"Return the given counter value increased by one.\"\"\"\n    return count + 1\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# counter\n\nMinimal counter step module.\n\n- Responsibility: expose one pure helper, `increment(count)`, that advances a counter.\n- Contract: accepts an int and returns `count + 1`; result depends only on the argument.\n- Invariant: no side effects, no mutation, no global state.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 3,
+     "note": "Module-level description of the `counter` module, which is the whole of counter.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Single helper `increment(count)` exposed by the module (def + docstring describing the counter advance)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Contract input: the `count` parameter of increment()."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 3,
+     "code_end": 3,
+     "note": "Contract output: `return count + 1`, a value derived solely from the argument."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 7,
+     "spec_end": 7,
+     "code_start": 1,
+     "code_end": 3,
+     "note": "Purity invariant: the function only computes and returns a new value; no mutation, side effects, or global state."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-cdc05144",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-cdc05144",
+   "source_path": "counter.py",
+   "source_hash": "cd8c7359f4ac8d42bdd6ebf610f4dc8fa380c9758bed4bc310ce9fde20339041",
+   "spec_hash": "5139fad8ffa803d3755b9469bc3ccc31c4734ace327aeb1452b8267ece284696",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

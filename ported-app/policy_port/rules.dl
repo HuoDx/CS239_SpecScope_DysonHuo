@@ -1,0 +1,61 @@
+// Spec Scope port. Frozen configuration facts from binding-plan.json.
+PrincipalGroup("Coder", "Writer").
+PrincipalGroup("Coder", "Submitter").
+PrincipalGroup("Annotator", "Annotating").
+PrincipalGroup("Coder", "Reader").
+PrincipalGroup("Annotator", "Reader").
+
+// P1.4 Both roles may list and read files, subject to P5.
+Allow(Q) :- Request(Q, P, "list_files"), InGroup(P, "Reader").
+Allow(Q) :- Request(Q, P, "read_file"), InGroup(P, "Reader").
+
+// P5.1 An Annotator may not read a path whose zone is `private`; the Coder may.
+Deny(Q, "private/ is not readable by an Annotator.") :-
+  Request(Q, P, "read_file"), InGroup(P, "Annotating"),
+  Parameter(Q, "zone", "private").
+
+// P1.1 Only the Coder (Writer group) may mutate repository files.
+Allow(Q) :- Request(Q, P, "write_file"), InGroup(P, "Writer").
+Allow(Q) :- Request(Q, P, "edit_file"), InGroup(P, "Writer").
+Allow(Q) :- Request(Q, P, "move_file"), InGroup(P, "Writer").
+Allow(Q) :- Request(Q, P, "delete_file"), InGroup(P, "Writer").
+
+// P4.1 No agent may write, edit or delete a path whose zone is `.spec-scope`.
+Deny(Q, ".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.") :-
+  Request(Q, _, "write_file"), Parameter(Q, "zone", ".spec-scope").
+Deny(Q, ".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.") :-
+  Request(Q, _, "edit_file"), Parameter(Q, "zone", ".spec-scope").
+Deny(Q, ".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.") :-
+  Request(Q, _, "delete_file"), Parameter(Q, "zone", ".spec-scope").
+
+// P4.2 No agent may move a file when the source or destination zone is `.spec-scope`.
+Deny(Q, ".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.") :-
+  Request(Q, _, "move_file"), Parameter(Q, "source_zone", ".spec-scope").
+Deny(Q, ".spec-scope/ is owned by Spec Scope; leave mappings to Annotators.") :-
+  Request(Q, _, "move_file"), Parameter(Q, "destination_zone", ".spec-scope").
+
+// P1.2 Only the Coder (Submitter group) may submit a file for annotation.
+Allow(Q) :- Request(Q, P, "submit_file"), InGroup(P, "Submitter").
+
+// P5.2 A submitted path that may carry `private` exposure recorded by the
+// read/write provenance hooks is refused. P5.3 writes recorded before any
+// private read carry no edge and stay submittable. Coarse session-level
+// exposure: possible influence, not proven private content.
+Deny(Q, "This file may contain private/ content; it must not be submitted for annotation.") :-
+  Request(Q, _, "submit_file"), Parameter(Q, "path", D), Provenance(D, "private").
+
+// P1.3/P2.2/P2.3 Only an Annotator may annotate or finish, and only while the
+// registry-observed state of the session-bound job is running.
+Allow(Q) :- Request(Q, P, "annotate"), InGroup(P, "Annotating"),
+  Parameter(Q, "job", J), Field(J, "job_state", "running").
+Allow(Q) :- Request(Q, P, "finish_annotations"), InGroup(P, "Annotating"),
+  Parameter(Q, "job", J), Field(J, "job_state", "running").
+
+// Observed non-running state maps to the registry's own caller-safe error.
+// Absence of any observed state yields no Allow instead of a Deny.
+Deny(Q, "Job is no longer running.") :-
+  Request(Q, _, "annotate"), Parameter(Q, "job", J),
+  Field(J, "job_state", S), S != "running".
+Deny(Q, "Job is no longer running.") :-
+  Request(Q, _, "finish_annotations"), Parameter(Q, "job", J),
+  Field(J, "job_state", S), S != "running".

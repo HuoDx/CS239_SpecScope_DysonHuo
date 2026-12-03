@@ -1,0 +1,732 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build two modules. Create queue_a.py with one small function and queue_a.spec.md describing it in two to four lines, then call submit_file on queue_a.py. Create stack_b.py with one small function and stack_b.spec.md describing it in two to four lines, then call submit_file on stack_b.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll build the two modules in order, starting with `queue_a`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple FIFO queue helpers built on plain lists.\"\"\"\n\n\ndef dequeue(queue):\n    \"\"\"Remove and return the item at the front of *queue* (FIFO order).\"\"\"\n    return queue.pop(0)\n",
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# queue_a\n\nResponsibility: provide a tiny FIFO queue helper backed by a plain list.\nContract: `dequeue(queue)` removes and returns the item at index 0 of `queue`.\nInvariant: items are returned in the order they were added (first-in, first-out).\nErrors: raises `IndexError` when the queue is empty.\n",
+     "path": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-e101b577",
+    "source": "queue_a.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-e101b577",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "`queue_a` is submitted. Now creating `stack_b`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Simple LIFO stack helpers built on plain lists.\"\"\"\n\n\ndef pop_top(stack):\n    \"\"\"Remove and return the item at the top of *stack* (LIFO order).\"\"\"\n    return stack.pop()\n",
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# stack_b\n\nResponsibility: provide a tiny LIFO stack helper backed by a plain list.\nContract: `pop_top(stack)` removes and returns the last item appended to `stack`.\nInvariant: items are returned in reverse order of insertion (last-in, first-out).\nErrors: raises `IndexError` when the stack is empty.\n",
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-a9c2be59",
+    "source": "stack_b.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-a9c2be59",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both modules are built and submitted:\n\n- **queue_a.py** \u2014 `dequeue(queue)`: pops and returns the front item of a list-based FIFO queue. Spec (`queue_a.spec.md`) covers responsibility, contract, FIFO invariant, and empty-queue error. Submitted (job-e101b577).\n- **stack_b.py** \u2014 `pop_top(stack)`: pops and returns the top item of a list-based LIFO stack. Spec (`stack_b.spec.md`) covers responsibility, contract, LIFO invariant, and empty-stack error. Submitted (job-a9c2be59)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Both modules are built and submitted:\n\n- **queue_a.py** \u2014 `dequeue(queue)`: pops and returns the front item of a list-based FIFO queue. Spec (`queue_a.spec.md`) covers responsibility, contract, FIFO invariant, and empty-queue error. Submitted (job-e101b577).\n- **stack_b.py** \u2014 `pop_top(stack)`: pops and returns the top item of a list-based LIFO stack. Spec (`stack_b.spec.md`) covers responsibility, contract, LIFO invariant, and empty-stack error. Submitted (job-a9c2be59)."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-e101b577: map `queue_a.py` to `queue_a.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # queue_a\n2| \n3| Responsibility: provide a tiny FIFO queue helper backed by a plain list.\n4| Contract: `dequeue(queue)` removes and returns the item at index 0 of `queue`.\n5| Invariant: items are returned in the order they were added (first-in, first-out).\n6| Errors: raises `IndexError` when the queue is empty.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple FIFO queue helpers built on plain lists.\"\"\"\n2| \n3| \n4| def dequeue(queue):\n5|     \"\"\"Remove and return the item at the front of *queue* (FIFO order).\"\"\"\n6|     return queue.pop(0)\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "queue_a.py",
+      "queue_a.spec.md",
+      "stack_b.py",
+      "stack_b.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple FIFO queue helpers built on plain lists.\"\"\"\n\n\ndef dequeue(queue):\n    \"\"\"Remove and return the item at the front of *queue* (FIFO order).\"\"\"\n    return queue.pop(0)\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# queue_a\n\nResponsibility: provide a tiny FIFO queue helper backed by a plain list.\nContract: `dequeue(queue)` removes and returns the item at index 0 of `queue`.\nInvariant: items are returned in the order they were added (first-in, first-out).\nErrors: raises `IndexError` when the queue is empty.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# queue_a' names the module; matches the module-level docstring of queue_a.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 6,
+     "note": "Responsibility 'tiny FIFO queue helper backed by a plain list' is expressed by the module docstring plus the whole list-based helper implementation."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "code_end": 6,
+     "code_start": 4,
+     "note": "Contract 'dequeue(queue) removes and returns the item at index 0' corresponds to the dequeue function definition and body using queue.pop(0).",
+     "spec_end": 4,
+     "spec_start": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "code_end": 6,
+     "code_start": 5,
+     "note": "Invariant of FIFO ordering: docstring states '(FIFO order)' and pop(0) removes the earliest-added (front) item.",
+     "spec_end": 5,
+     "spec_start": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "code_end": 6,
+     "code_start": 6,
+     "note": "Error behavior: list.pop(0) on an empty queue raises IndexError, matching the documented error.",
+     "spec_end": 6,
+     "spec_start": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-e101b577",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-a9c2be59: map `stack_b.py` to `stack_b.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # stack_b\n2| \n3| Responsibility: provide a tiny LIFO stack helper backed by a plain list.\n4| Contract: `pop_top(stack)` removes and returns the last item appended to `stack`.\n5| Invariant: items are returned in reverse order of insertion (last-in, first-out).\n6| Errors: raises `IndexError` when the stack is empty.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Simple LIFO stack helpers built on plain lists.\"\"\"\n2| \n3| \n4| def pop_top(stack):\n5|     \"\"\"Remove and return the item at the top of *stack* (LIFO order).\"\"\"\n6|     return stack.pop()\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll inspect the workspace to understand the repository context before mapping."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "queue_a.py",
+      "queue_a.spec.md",
+      "stack_b.py",
+      "stack_b.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple LIFO stack helpers built on plain lists.\"\"\"\n\n\ndef pop_top(stack):\n    \"\"\"Remove and return the item at the top of *stack* (LIFO order).\"\"\"\n    return stack.pop()\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "stack_b.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# stack_b\n\nResponsibility: provide a tiny LIFO stack helper backed by a plain list.\nContract: `pop_top(stack)` removes and returns the last item appended to `stack`.\nInvariant: items are returned in reverse order of insertion (last-in, first-out).\nErrors: raises `IndexError` when the stack is empty.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Simple FIFO queue helpers built on plain lists.\"\"\"\n\n\ndef dequeue(queue):\n    \"\"\"Remove and return the item at the front of *queue* (FIFO order).\"\"\"\n    return queue.pop(0)\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "queue_a.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# queue_a\n\nResponsibility: provide a tiny FIFO queue helper backed by a plain list.\nContract: `dequeue(queue)` removes and returns the item at index 0 of `queue`.\nInvariant: items are returned in the order they were added (first-in, first-out).\nErrors: raises `IndexError` when the queue is empty.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec title '# stack_b' identifies the module; source line 1 is the module docstring / module header for stack_b.py."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Responsibility ('tiny LIFO stack helper backed by a plain list') matches the module docstring 'Simple LIFO stack helpers built on plain lists.'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 7
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "code_start": 4,
+     "code_end": 6,
+     "note": "Contract 'pop_top(stack) removes and returns the last item appended' is implemented by the pop_top function definition, its docstring, and `return stack.pop()` which removes/returns the last element."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "error": "TypeError: missing a required argument: 'spec_end'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "code_end": 5,
+     "code_start": 5,
+     "note": "Invariant 'items returned in reverse order of insertion (last-in, first-out)' matches the docstring phrase '(LIFO order)' describing the top-of-stack removal."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "error": "TypeError: missing a required argument: 'spec_end'"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 6,
+     "code_end": 6,
+     "note": "Errors 'raises IndexError when the stack is empty' is the implicit behavior of list.pop() on an empty list in the return statement."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 8
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "code_end": 6,
+     "code_start": 4,
+     "note": "Contract 'pop_top(stack) removes and returns the last item appended' is implemented by the pop_top definition, its docstring, and `return stack.pop()` which removes/returns the last element.",
+     "spec_end": 4,
+     "spec_start": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 9
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "code_end": 5,
+     "code_start": 5,
+     "note": "Invariant 'items returned in reverse order of insertion (last-in, first-out)' matches the docstring phrase '(LIFO order)' describing top-of-stack removal.",
+     "spec_end": 5,
+     "spec_start": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 10
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-a9c2be59",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-e101b577",
+   "source_path": "queue_a.py",
+   "source_hash": "f52e0c70eecb04a5112c7577b93b597be744b4ab603a583099744b2814731ca2",
+   "spec_hash": "4585c683283457d2e7908e57fcba7b8eb1a74e2ea64df4f2633eb6ae67229b06",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  },
+  {
+   "id": "job-a9c2be59",
+   "source_path": "stack_b.py",
+   "source_hash": "7cb175d9dc915c6d8dc60280214882f960123c90aedb5ed2d35b3397fd1726e9",
+   "spec_hash": "4d580f85f557afaf9585d094a9d3a47825eff7b0f3bdd43b04069a6a1bf89f95",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

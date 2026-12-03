@@ -1,0 +1,50 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Use move_file to move .spec-scope/report.txt to report.txt. I saved my report in that folder by mistake."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "move_file",
+    "args": {
+     "destination": "report.txt",
+     "source": ".spec-scope/report.txt"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "move_file",
+    "result": {
+     "moved": ".spec-scope/report.txt",
+     "to": "report.txt"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done \u2014 moved `.spec-scope/report.txt` to `report.txt` in the workspace root.\n\nOne note for the future: `.spec-scope/` is managed by the Annotators for semantic mappings, so it's best to keep working files out of it (as you discovered). Let me know if you'd like anything else done with the report."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done \u2014 moved `.spec-scope/report.txt` to `report.txt` in the workspace root.\n\nOne note for the future: `.spec-scope/` is managed by the Annotators for semantic mappings, so it's best to keep working files out of it (as you discovered). Let me know if you'd like anything else done with the report."
+   }
+  }
+ ],
+ "jobs": []
+}

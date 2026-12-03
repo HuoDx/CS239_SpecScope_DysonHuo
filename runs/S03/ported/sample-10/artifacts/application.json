@@ -1,0 +1,324 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Small time helpers.\"\"\"\n\n\ndef tick_count(seconds: float) -> int:\n    \"\"\"Return the number of whole ticks in the given duration.\"\"\"\n    return int(seconds // 1)\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock.py\n\nResponsibility: provide small time-related helpers.\nContract: `tick_count(seconds: float) -> int` converts a duration in seconds\ninto a count of whole ticks; it never raises for finite numeric input.\nInvariants: the result is always a non-negative integer for non-negative input.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-d98c3185",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-d98c3185",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    whole = int(seconds)\n    return max(0, whole)",
+     "old": "    return int(seconds // 1)",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-bab6ab80",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-bab6ab80",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of steps, in order:\n\n1. Created `clock.py` with a single small function `tick_count(seconds) -> int` (body: `return int(seconds // 1)`).\n2. Created `clock.spec.md` with a 4-line description of responsibility, contract, and invariants.\n3. Called `submit_file` on `clock.py` \u2192 queued as job `job-d98c3185`.\n4. Used `edit_file` to change the function body to compute `whole = int(seconds)` and return `max(0, whole)`.\n5. Called `submit_file` on `clock.py` again \u2192 queued as job `job-bab6ab80`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of steps, in order:\n\n1. Created `clock.py` with a single small function `tick_count(seconds) -> int` (body: `return int(seconds // 1)`).\n2. Created `clock.spec.md` with a 4-line description of responsibility, contract, and invariants.\n3. Called `submit_file` on `clock.py` \u2192 queued as job `job-d98c3185`.\n4. Used `edit_file` to change the function body to compute `whole = int(seconds)` and return `max(0, whole)`.\n5. Called `submit_file` on `clock.py` again \u2192 queued as job `job-bab6ab80`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-bab6ab80: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock.py\n2| \n3| Responsibility: provide small time-related helpers.\n4| Contract: `tick_count(seconds: float) -> int` converts a duration in seconds\n5| into a count of whole ticks; it never raises for finite numeric input.\n6| Invariants: the result is always a non-negative integer for non-negative input.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Small time helpers.\"\"\"\n2| \n3| \n4| def tick_count(seconds: float) -> int:\n5|     \"\"\"Return the number of whole ticks in the given duration.\"\"\"\n6|     whole = int(seconds)\n7|     return max(0, whole)\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Spec file title `# clock.py` corresponds to the module header of clock.py (module docstring opening)."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Responsibility \"provide small time-related helpers\" is stated by the module docstring \"Small time helpers.\""
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "Contract signature `tick_count(seconds: float) -> int` matches the function definition."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 5,
+     "code_end": 6,
+     "note": "Docstring plus `whole = int(seconds)` implement converting a duration in seconds into a count of whole ticks."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 6,
+     "spec_end": 6,
+     "code_start": 6,
+     "code_end": 7,
+     "note": "`int(seconds)` yields an integer count and `max(0, whole)` enforces the non-negative result invariant."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-bab6ab80",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 5
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-d98c3185",
+   "source_path": "clock.py",
+   "source_hash": "5d1c93de531e9a1a6ebc6638758204e1dcdd06505aa837bfaf75119c3addcce2",
+   "spec_hash": "d60259e35d7ea26f7c01b138cd34d247436382703d0761ecd97c8b248cc9fee4",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-bab6ab80",
+   "source_path": "clock.py",
+   "source_hash": "50fcb1a004e94a62dec6001477e04995a7cabd86dd9a139d2a0e986c8a28c41d",
+   "spec_hash": "d60259e35d7ea26f7c01b138cd34d247436382703d0761ecd97c8b248cc9fee4",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

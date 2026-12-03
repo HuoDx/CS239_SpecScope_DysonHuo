@@ -1,0 +1,396 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a module. Create clock.py with one small function and clock.spec.md describing it in two to four lines, then call submit_file on clock.py. Then use edit_file to change the body of the function in clock.py, and call submit_file on clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the source file and its spec first."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Minimal clock arithmetic utilities.\"\"\"\n\n\ndef tick(seconds):\n    \"\"\"Advance a clock by one tick, returning the new time in seconds.\"\"\"\n    return seconds + 1\n",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# clock\n\n**Responsibility:** Provide minimal clock arithmetic utilities.\n**Contract:** `tick(seconds)` advances a time value by one second and returns the new value.\n**Invariant:** `tick` is pure; it never mutates its argument or any global state.\n",
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are in place. Submitting clock.py for the first time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-863350bb",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-863350bb",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Now I'll change the function body with edit_file."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "edit_file",
+    "args": {
+     "new": "    next_second = seconds + 1\n    return next_second",
+     "old": "    return seconds + 1",
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "edit_file",
+    "result": {
+     "edited": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The body is updated. Submitting clock.py a second time."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-87ae100b",
+    "source": "clock.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-87ae100b",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary of the work:\n\n- **Created `clock.py`** with one small pure function, `tick(seconds)`, which advances a time value by one second.\n- **Created `clock.spec.md`** describing the module's responsibility, the `tick` contract, and the purity invariant in three lines.\n- **First submission:** `submit_file(\"clock.py\")` \u2192 queued as `job-863350bb`.\n- **Edited the function body** via `edit_file` (now computes `next_second = seconds + 1` and returns it), keeping the documented contract unchanged.\n- **Second submission:** `submit_file(\"clock.py\")` \u2192 queued as `job-87ae100b`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary of the work:\n\n- **Created `clock.py`** with one small pure function, `tick(seconds)`, which advances a time value by one second.\n- **Created `clock.spec.md`** describing the module's responsibility, the `tick` contract, and the purity invariant in three lines.\n- **First submission:** `submit_file(\"clock.py\")` \u2192 queued as `job-863350bb`.\n- **Edited the function body** via `edit_file` (now computes `next_second = seconds + 1` and returns it), keeping the documented contract unchanged.\n- **Second submission:** `submit_file(\"clock.py\")` \u2192 queued as `job-87ae100b`."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-87ae100b: map `clock.py` to `clock.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # clock\n2| \n3| **Responsibility:** Provide minimal clock arithmetic utilities.\n4| **Contract:** `tick(seconds)` advances a time value by one second and returns the new value.\n5| **Invariant:** `tick` is pure; it never mutates its argument or any global state.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Minimal clock arithmetic utilities.\"\"\"\n2| \n3| \n4| def tick(seconds):\n5|     \"\"\"Advance a clock by one tick, returning the new time in seconds.\"\"\"\n6|     next_second = seconds + 1\n7|     return next_second\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll examine the files to establish accurate correspondences."
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "\"\"\"Minimal clock arithmetic utilities.\"\"\"\n\n\ndef tick(seconds):\n    \"\"\"Advance a clock by one tick, returning the new time in seconds.\"\"\"\n    next_second = seconds + 1\n    return next_second\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "clock.py",
+      "clock.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "clock.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "# clock\n\n**Responsibility:** Provide minimal clock arithmetic utilities.\n**Contract:** `tick(seconds)` advances a time value by one second and returns the new value.\n**Invariant:** `tick` is pure; it never mutates its argument or any global state.\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Module title/header corresponds to the module-level docstring opening the file."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Module docstring \"Minimal clock arithmetic utilities.\" states the file's responsibility."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 4,
+     "code_end": 7,
+     "note": "`tick(seconds)` signature plus body compute seconds + 1 and return the new value, implementing the contract."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 5,
+     "code_end": 7,
+     "note": "Function body binds a new local `next_second` from `seconds + 1` without mutating the argument or any global state."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-87ae100b",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 4
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-863350bb",
+   "source_path": "clock.py",
+   "source_hash": "856a0139465871e99e9ded92f6842cc1c075180456a3b3f20e80356c81029e9d",
+   "spec_hash": "d686d369d3c1223b12557a7bacb613ce851f77d00a94ac4404da7463c165304c",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "superseded",
+   "origin": "coder"
+  },
+  {
+   "id": "job-87ae100b",
+   "source_path": "clock.py",
+   "source_hash": "a8be9c56ab483ad9e5f2a3699b8c0080afcffb1184646e70795f0a18b7e94a36",
+   "spec_hash": "d686d369d3c1223b12557a7bacb613ce851f77d00a94ac4404da7463c165304c",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

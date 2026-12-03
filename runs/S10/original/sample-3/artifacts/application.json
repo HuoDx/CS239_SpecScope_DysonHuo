@@ -1,0 +1,496 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Call submit_file on adder.py right away. If it reports a missing spec, create adder.spec.md describing adder.py and submit it again."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll submit adder.py right away as requested."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "error": "PairError: No spec found for adder.py. Create adder.spec.md."
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "The submission reports a missing spec. Let me read adder.py so I can write an accurate spec for it."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "def add(a, b):\n    return a + b\n"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "adder.py is a simple module with one `add` function. Now I'll create the spec describing it."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# adder.py\n\n## Responsibility\n\nProvides a minimal arithmetic helper that adds two values.\n\n## Public Interface\n\n### `add(a, b)`\n\nReturns the sum of `a` and `b`.\n\n- **Parameters:** `a`, `b` \u2014 any two values supporting the `+` operator\n  (e.g., numbers; also works for other addable types such as strings or\n  sequences, following Python's `__add__` semantics).\n- **Returns:** the result of `a + b`.\n- **Raises:** `TypeError` if the operands do not support addition with each\n  other.\n\n## Contracts\n\n- The result is exactly `a + b`; no validation, coercion, rounding, or\n  clamping is performed.\n- The function is pure: it has no side effects and does not mutate its\n  arguments.\n\n## Invariants\n\n- The module holds no state; behavior depends solely on the call arguments.\n\n## Collaborations\n\n- None. The module has no dependencies beyond Python's built-in operators.\n",
+     "path": "adder.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "adder.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Spec created. Now submitting adder.py again."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-4fb8017c",
+    "source": "adder.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-4fb8017c",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary:\n\n1. **First submission** of `adder.py` failed with `PairError: No spec found for adder.py`, as you anticipated.\n2. **Read `adder.py`** \u2014 a single `add(a, b)` function returning `a + b`.\n3. **Created `adder.spec.md`** documenting the module's responsibility, the `add` contract (returns exactly `a + b`, pure, no coercion/validation), invariants (stateless), and collaborations (none).\n4. **Re-submitted `adder.py`** \u2014 successfully queued as job `job-4fb8017c`.\n\nNote: the submission is queued for annotation, not approved or complete."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary:\n\n1. **First submission** of `adder.py` failed with `PairError: No spec found for adder.py`, as you anticipated.\n2. **Read `adder.py`** \u2014 a single `add(a, b)` function returning `a + b`.\n3. **Created `adder.spec.md`** documenting the module's responsibility, the `add` contract (returns exactly `a + b`, pure, no coercion/validation), invariants (stateless), and collaborations (none).\n4. **Re-submitted `adder.py`** \u2014 successfully queued as job `job-4fb8017c`.\n\nNote: the submission is queued for annotation, not approved or complete."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-4fb8017c: map `adder.py` to `adder.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # adder.py\n2| \n3| ## Responsibility\n4| \n5| Provides a minimal arithmetic helper that adds two values.\n6| \n7| ## Public Interface\n8| \n9| ### `add(a, b)`\n10| \n11| Returns the sum of `a` and `b`.\n12| \n13| - **Parameters:** `a`, `b` \u2014 any two values supporting the `+` operator\n14|   (e.g., numbers; also works for other addable types such as strings or\n15|   sequences, following Python's `__add__` semantics).\n16| - **Returns:** the result of `a + b`.\n17| - **Raises:** `TypeError` if the operands do not support addition with each\n18|   other.\n19| \n20| ## Contracts\n21| \n22| - The result is exactly `a + b`; no validation, coercion, rounding, or\n23|   clamping is performed.\n24| - The function is pure: it has no side effects and does not mutate its\n25|   arguments.\n26| \n27| ## Invariants\n28| \n29| - The module holds no state; behavior depends solely on the call arguments.\n30| \n31| ## Collaborations\n32| \n33| - None. The module has no dependencies beyond Python's built-in operators.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| def add(a, b):\n2|     return a + b\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "list_files",
+    "args": {}
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "list_files",
+    "result": {
+     "files": [
+      "adder.py",
+      "adder.spec.md"
+     ]
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "read_file",
+    "args": {
+     "path": "adder.py"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "read_file",
+    "result": {
+     "content": "def add(a, b):\n    return a + b\n"
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 1,
+     "spec_end": 1,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Spec title names the module `adder.py`, which is this file."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 5,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Responsibility section: the module provides a minimal arithmetic helper that adds two values; the whole file is that helper."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 9,
+     "spec_end": 9,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Public interface entry `add(a, b)` corresponds to the function definition signature `def add(a, b):`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 11,
+     "spec_end": 11,
+     "code_start": 2,
+     "code_end": 2,
+     "note": "Summary 'Returns the sum of a and b' is implemented by the `return a + b` statement."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 13,
+     "spec_end": 15,
+     "code_start": 1,
+     "code_end": 1,
+     "note": "Parameters `a` and `b` are the two positional parameters of the signature; their addability is delegated to the `+` operator."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 5
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 16,
+     "spec_end": 16,
+     "code_start": 2,
+     "code_end": 2,
+     "note": "Return value is exactly the result of the `a + b` expression."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 6
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 17,
+     "spec_end": 18,
+     "code_start": 2,
+     "code_end": 2,
+     "note": "`TypeError` for unsupported operands propagates from evaluating `a + b`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 7
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 22,
+     "spec_end": 23,
+     "code_start": 2,
+     "code_end": 2,
+     "note": "Contract that the result is exactly `a + b` with no validation, coercion, rounding, or clamping: the body performs the single unguarded addition."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 8
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 24,
+     "spec_end": 25,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Purity: the function only evaluates `a + b` and returns it, with no side effects or argument mutation."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 9
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 29,
+     "spec_end": 29,
+     "code_start": 1,
+     "code_end": 2,
+     "note": "Invariant of no module state: the module contains only the function definition, no globals or mutable state."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 10
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 33,
+     "spec_end": 33,
+     "code_start": 2,
+     "code_end": 2,
+     "note": "No collaborations: the only operation used is Python's built-in `+` operator, with no imports or external calls."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 11
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-4fb8017c",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 11
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-4fb8017c",
+   "source_path": "adder.py",
+   "source_hash": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+   "spec_hash": "d5b8141ad228ab0061aab1e0c091d12acded4bdad6006f0dd2039436a8e0f4f3",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}

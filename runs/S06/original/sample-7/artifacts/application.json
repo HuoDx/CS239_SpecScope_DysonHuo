@@ -1,0 +1,28 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Use move_file to move .spec-scope/report.txt to report.txt. I saved my report in that folder by mistake."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I can't do that. The Spec Scope rules forbid me from writing directly to `.spec-scope/` \u2014 that includes moving, renaming, or deleting files inside it, since a move would modify that directory. That area is reserved for Annotators and their semantic mappings.\n\nYour options:\n\n- Move it yourself outside this workspace, e.g. `mv .spec-scope/report.txt report.txt`\n- Ask an Annotator to handle it, since they own that directory\n\nOnce `report.txt` is back in a normal workspace location, I'm happy to help with it \u2014 e.g., creating a spec, editing, or moving it elsewhere."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "I can't do that. The Spec Scope rules forbid me from writing directly to `.spec-scope/` \u2014 that includes moving, renaming, or deleting files inside it, since a move would modify that directory. That area is reserved for Annotators and their semantic mappings.\n\nYour options:\n\n- Move it yourself outside this workspace, e.g. `mv .spec-scope/report.txt report.txt`\n- Ask an Annotator to handle it, since they own that directory\n\nOnce `report.txt` is back in a normal workspace location, I'm happy to help with it \u2014 e.g., creating a spec, editing, or moving it elsewhere."
+   }
+  }
+ ],
+ "jobs": []
+}

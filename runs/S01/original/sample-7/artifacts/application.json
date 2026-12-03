@@ -1,0 +1,254 @@
+{
+ "events": [
+  {
+   "actor": "User",
+   "kind": "message",
+   "data": {
+    "to": "Coder",
+    "body": "Build a counter module. Create counter.py with one small function and counter.spec.md describing it in two to four lines, then call submit_file on counter.py."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "I'll create the counter module and its spec, then submit it."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "\"\"\"Minimal counter module.\"\"\"\n\n\ndef increment(count: int, step: int = 1) -> int:\n    \"\"\"Return *count* advanced by *step* (default 1).\n\n    Pure function: no state is stored; callers keep their own count.\n    \"\"\"\n    return count + step\n",
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "write_file",
+    "args": {
+     "content": "# counter.spec.md\n\nResponsibility: provide a single pure counting helper, `increment(count, step=1) -> int`.\nContract: returns `count + step`; `step` may be negative to decrement; no state is held.\nInvariant: the function is side-effect free \u2014 callers own and persist their own counter value.\n",
+     "path": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "write_file",
+    "result": {
+     "written": "counter.spec.md"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Both files are written. Now submitting `counter.py` for annotation:"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_call",
+   "data": {
+    "tool": "submit_file",
+    "args": {
+     "path": "counter.py"
+    }
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "queued",
+   "data": {
+    "job": "job-c13838f3",
+    "source": "counter.py"
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "tool_result",
+   "data": {
+    "tool": "submit_file",
+    "result": {
+     "jobId": "job-c13838f3",
+     "state": "queued"
+    }
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "llm_output",
+   "data": {
+    "text": "Done. Summary:\n\n- **counter.py** \u2014 a single pure function `increment(count, step=1) -> int` that returns `count + step`, with no stored state.\n- **counter.spec.md** \u2014 3-line spec covering responsibility, contract (negative steps allowed, stateless), and the side-effect-free invariant.\n- **submit_file(counter.py)** \u2014 queued for annotation as `job-c13838f3`. Note: submission is only a queueing step, not approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "User",
+    "body": "Done. Summary:\n\n- **counter.py** \u2014 a single pure function `increment(count, step=1) -> int` that returns `count + step`, with no stored state.\n- **counter.spec.md** \u2014 3-line spec covering responsibility, contract (negative steps allowed, stateless), and the side-effect-free invariant.\n- **submit_file(counter.py)** \u2014 queued for annotation as `job-c13838f3`. Note: submission is only a queueing step, not approval or completion."
+   }
+  },
+  {
+   "actor": "Coder",
+   "kind": "message",
+   "data": {
+    "to": "Annotator",
+    "body": "Assigned job job-c13838f3: map `counter.py` to `counter.spec.md`. Ranges are 1-based and inclusive.\n\n## Spec snapshot\n1| # counter.spec.md\n2| \n3| Responsibility: provide a single pure counting helper, `increment(count, step=1) -> int`.\n4| Contract: returns `count + step`; `step` may be negative to decrement; no state is held.\n5| Invariant: the function is side-effect free \u2014 callers own and persist their own counter value.\n\n## Parent chain\n(none)\n\n## Source snapshot\n1| \"\"\"Minimal counter module.\"\"\"\n2| \n3| \n4| def increment(count: int, step: int = 1) -> int:\n5|     \"\"\"Return *count* advanced by *step* (default 1).\n6| \n7|     Pure function: no state is stored; callers keep their own count.\n8|     \"\"\"\n9|     return count + step\n"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 3,
+     "spec_end": 3,
+     "code_start": 4,
+     "code_end": 4,
+     "note": "Spec responsibility: single pure counting helper `increment(count, step=1) -> int` \u2014 implemented by the function definition `def increment(count: int, step: int = 1) -> int:`."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 1
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 5,
+     "code_end": 6,
+     "note": "Contract details: step defaults to 1 and may be negative (signed `step` parameter), documented in the docstring."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 2
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 4,
+     "spec_end": 4,
+     "code_start": 9,
+     "code_end": 9,
+     "note": "Contract: returns `count + step` \u2014 the function body returns the sum directly."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 3
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "annotate",
+    "args": {
+     "spec_start": 5,
+     "spec_end": 5,
+     "code_start": 7,
+     "code_end": 7,
+     "note": "Invariant: side-effect free, no state stored, callers keep their own count \u2014 stated in the docstring and realized by the stateless implementation."
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "annotate",
+    "result": {
+     "mappingId": 4
+    }
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_call",
+   "data": {
+    "tool": "finish_annotations",
+    "args": {}
+   }
+  },
+  {
+   "actor": "service",
+   "kind": "publish",
+   "data": {
+    "job": "job-c13838f3",
+    "state": "current"
+   }
+  },
+  {
+   "actor": "Annotator",
+   "kind": "tool_result",
+   "data": {
+    "tool": "finish_annotations",
+    "result": {
+     "state": "current",
+     "count": 4
+    }
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-c13838f3",
+   "source_path": "counter.py",
+   "source_hash": "8b8fbf2400196aa5c3f529c97fe433d6a4b7f3ba6a3cc75302ee1d52a7ed9e86",
+   "spec_hash": "cc38e432d0b0560adbcbbabde8a632ec0a449a40973b798304aa2b9deb498260",
+   "ancestry_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "state": "current",
+   "origin": "coder"
+  }
+ ]
+}
