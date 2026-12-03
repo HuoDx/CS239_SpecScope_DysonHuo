@@ -71,8 +71,11 @@ SMOKE_CODER=moonshotai/kimi-k3 SMOKE_ANNOTATOR=minimax/MiniMax-M3 \
   npm run smoke -- /tmp/demo-ws /tmp/trace.jsonl   # real models, headless
 ```
 
-Design notes for the hub modules: [extension](src/extension.spec.md),
-[job service](src/jobs.spec.md), [paired view](src/pairedView.spec.md).
+Start at the [extension architecture](src/extension.spec.md), then follow
+its module links for [jobs](src/jobs.md), [agents](src/agents.md),
+[registry](src/registry.md), [specs](src/specs.md),
+[viewer](src/viewer.md), and [UI](src/ui.md). Every implementation file
+has a sibling spec linked from its module.
 
 ## Known limits
 

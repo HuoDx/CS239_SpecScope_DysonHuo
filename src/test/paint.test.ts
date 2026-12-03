@@ -5,8 +5,8 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { paintPlan, Stroke } from "../src/paint";
-import { groupMappings, Mapping, SyncController } from "../src/sync";
+import { paintPlan, Stroke } from "../src/viewer/paint";
+import { groupMappings, Mapping, SyncController } from "../src/viewer/sync";
 
 const ROWS: [number, number, number, number][] = [
   [5, 5, 29, 48], [5, 5, 6, 27], [6, 6, 50, 57], [6, 6, 59, 63],

@@ -1,58 +1,63 @@
-# Extension wiring
+# Extension composition root
 
-Parent: [Spec Scope](../../spec-scope/app.md)
-Source: [extension.ts](./extension.ts)
+
+Source: [extension.ts](extension.ts)
 
 ## Responsibility
 
-`extension.ts` is the only place that knows every module. It resolves the
-workspace root, opens the SQLite registry, starts a trace run, recovers
-abandoned jobs, constructs the job service and both agents, and registers
-the three sidebar tabs, the spec/source pair layout, watchers, and
-commands. It holds no logic of its own beyond wiring and shutdown
-ordering.
+`extension.ts` composes the application for one workspace. It opens the
+registry and trace run, recovers interrupted jobs, constructs the job service
+and Pi roles, registers UI and paired viewing, and owns shutdown ordering.
+It deliberately contains no annotation, persistence, graph, or editor policy.
 
-## Module map and dependency direction
+## Navigate by responsibility
 
-Dependencies point downward; nothing below the VS Code layer imports
-`vscode`, so the core runs headless (`scripts/smoke.js`) and under
-`node --test`.
+Follow a module spec to its contained file specs. These are architectural
+module documents, not runtime barrel files; imports still name concrete
+entry points.
 
-| Layer | Modules | Owns |
+| Module | Owns | May depend on |
 | --- | --- | --- |
-| VS Code UI | `coderView`, `annotationsView`, `graphView`, `pairLayout`, `pairedView`, `pairedEvents`, `pairStatus`, `editorPane`, `commands`, `config`, `webview` | Webviews, tree, editor layout and decorations, commands, settings |
-| Agents | `coder`, `coderSession`, `coderEvents`, `annotator`, `tools`, `piTrace`, `pi` | Pi sessions, tool definitions, model resolution |
-| Jobs | `jobs`, `job`, `queue`, `ranges` | Submission, coalescing, execution, publication |
-| Data | `store`, `queries`, `trace`, `db` | SQLite schema, invariants, events |
-| Files | `snapshot`, `specs`, `markdown`, `graph`, `prune`, `paint`, `sync`, `pairState` | Pure or fs-only logic |
+| [Specifications](specs.md) | Markdown intent, pairing, snapshots, graph | no application module |
+| [Registry](registry.md) | SQLite schema, job/mapping writes, reads, traces | Specifications |
+| [Jobs](jobs.md) | submission, queue, execution, validation, retries | Registry, Specifications |
+| [Agents](agents.md) | Pi runtime, Coder, Annotators, application tools | Jobs, Registry, Specifications |
+| [Viewer](viewer.md) | native pair layout, trust, paint, semantic sync | Registry, Specifications |
+| [VS Code UI](ui.md) | views, commands, settings, webview hosts | all module entry points |
 
-## Data and control flow
+Supporting navigation: [browser assets](../media/webviews.md),
+[verification scripts](../scripts/verification.md), and
+[test suites](../test/testing.md). File specs use their module spec as
+`Parent:`; the extension spec is no longer a flat index of implementation
+files.
 
-1. Coder prompt → `CoderAgent` → Pi session (persistent, Pi-owned
-   transcript). Its `submit_file` tool calls `JobService.submit`.
-2. `submit` snapshots source + spec + parent chain (`snapshot.ts`),
-   records the desired revision (`store.createJob`), and enqueues
-   (`queue.ts`). It returns before any LLM work starts.
-3. The queue runs `executeJob` (≤ K at once, ≤ 1 per file). The Annotator
-   runner creates a fresh read-only Pi session whose `annotate` tool
-   inserts rows during the call and whose `finish_annotations` publishes.
-4. Every state change fires one `EventEmitter<void>` (`changes`); the
-   Annotations tree and the on-screen pair re-read SQLite on it. There is
-   no other event bus.
+## End-to-end control flow
+
+1. [Coder](agents/coder.spec.md) sends `submit_file` to
+   [JobService](jobs/jobs.spec.md).
+2. Jobs captures a [snapshot](specs/snapshot.spec.md), records the desired
+   revision through the [registry](registry/store.spec.md), and enqueues
+   without awaiting an Annotator.
+3. The queue executes one job; an [Annotator](agents/annotator.spec.md)
+   writes draft mappings immediately and finishes. Publication requires
+   latest desired identity plus a fresh source/spec/ancestry hash.
+4. Shared change events refresh the [Annotations view](ui/annotationsView.spec.md)
+   and [paired viewer](viewer/pairedView.spec.md), which reread authoritative
+   state rather than receiving a second event-bus model.
+5. The [Spec Graph](ui/graphView.spec.md) reads the specifications module's
+   index and opens either a paired file spec or ordinary module Markdown.
 
 ## Ownership and lifecycle
 
-- One `DatabaseSync` per extension host, closed last on shutdown.
-- `Trace` run ID = one activation; `run_start`/`run_end` bracket it. A
-  missing `run_end` marks the run incomplete in exports.
-- Shutdown order: Coder session, Annotator sessions, decoration types,
-  `run_end`, database. Annotators aborted here leave `running` rows that
-  the next activation marks `interrupted`.
+One `DatabaseSync` belongs to the extension host. One trace run brackets
+activation; absence of `run_end` makes export incomplete. Shutdown disposes
+Coder, Annotators, and decorations, records `run_end`, then closes SQLite.
+Queued/running work abandoned by shutdown becomes `interrupted` next start.
 
-## Where changes belong
+## Change guide
 
-- New setting: `package.json` + `config.ts`; read lazily so it applies to
-  the next job or turn.
-- New view: its own module, registered in `registerViews`.
-- Anything touching publication rules: `store.ts`/`job.ts` only, verified
-  with `test/jobs.test.ts` and `test/sqlite.test.ts`.
+New production behavior belongs in the narrowest module above. Add settings
+in `package.json` and [UI configuration](ui/config.spec.md); register views
+and commands here or in their UI adapters. Preserve dependency direction:
+lower modules never import UI or the composition root, and no barrel files
+are introduced merely to conceal cross-module coupling.

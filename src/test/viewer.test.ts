@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { groupMappings, Mapping, nearest, Pane, SyncController }
-  from "../src/sync";
+  from "../src/viewer/sync";
 
 const ROWS = groupMappings([
   { id: 1, spec_start: 1, spec_end: 3, code_start: 40, code_end: 50 },

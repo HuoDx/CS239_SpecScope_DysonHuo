@@ -5,10 +5,10 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { openWorkspaceDb, Db } from "../src/db";
-import { JobContext } from "../src/job";
-import { JobService } from "../src/jobs";
-import { Trace } from "../src/trace";
+import { JobContext } from "../src/jobs/job";
+import { JobService } from "../src/jobs/jobs";
+import { openWorkspaceDb, Db } from "../src/registry/db";
+import { Trace } from "../src/registry/trace";
 
 /** Creates a temp workspace containing `files` (relative path -> text). */
 export function workspace(files: Record<string, string>): string {

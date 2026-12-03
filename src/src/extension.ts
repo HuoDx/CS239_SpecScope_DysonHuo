@@ -8,19 +8,20 @@
  */
 import * as path from "node:path";
 import * as vscode from "vscode";
-import { createAnnotatorRunner, disposeAnnotators } from "./annotator";
-import { AnnotationsView } from "./annotationsView";
-import { CoderAgent } from "./coder";
-import { CoderView } from "./coderView";
-import { registerCommands } from "./commands";
-import { maxParallel, readRole, resolveRoot } from "./config";
-import { Db, openWorkspaceDb } from "./db";
-import { disposeDecorations } from "./editorPane";
-import { GraphView } from "./graphView";
-import { JobService } from "./jobs";
-import { PairLayout } from "./pairLayout";
-import { markAbandoned } from "./queries";
-import { newRunId, Trace } from "./trace";
+import { createAnnotatorRunner, disposeAnnotators }
+  from "./agents/annotator";
+import { CoderAgent } from "./agents/coder";
+import { JobService } from "./jobs/jobs";
+import { Db, openWorkspaceDb } from "./registry/db";
+import { markAbandoned } from "./registry/queries";
+import { newRunId, Trace } from "./registry/trace";
+import { AnnotationsView } from "./ui/annotationsView";
+import { CoderView } from "./ui/coderView";
+import { registerCommands } from "./ui/commands";
+import { maxParallel, readRole, resolveRoot } from "./ui/config";
+import { GraphView } from "./ui/graphView";
+import { disposeDecorations } from "./viewer/editorPane";
+import { PairLayout } from "./viewer/pairLayout";
 
 export async function activate(ctx: vscode.ExtensionContext):
   Promise<void> {

@@ -1,6 +1,7 @@
 # Callable tools
 
-Spec Scope adds exactly three application tools to Pi (`src/src/tools.ts`).
+Spec Scope adds exactly three application tools to Pi
+([`src/src/agents/tools.ts`](../src/src/agents/tools.ts)).
 Everything else is a private TypeScript helper.
 
 ## `submit_file` (Coder)

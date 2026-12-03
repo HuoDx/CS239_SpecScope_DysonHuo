@@ -4,8 +4,8 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { countMappings, recentJobs } from "../src/queries";
-import { getJob, getPair } from "../src/store";
+import { countMappings, recentJobs } from "../src/registry/queries";
+import { getJob, getPair } from "../src/registry/store";
 import { gate, harness, pair, until, write } from "./helpers";
 
 test("submit returns before the Annotator runs; finish publishes",

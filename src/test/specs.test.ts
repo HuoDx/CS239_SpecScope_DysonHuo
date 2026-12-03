@@ -3,10 +3,10 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseLinks, resolveTarget } from "../src/markdown";
-import { takeSnapshot } from "../src/snapshot";
+import { parseLinks, resolveTarget } from "../src/specs/markdown";
+import { takeSnapshot } from "../src/specs/snapshot";
 import { ancestry, PairError, sourceForSpec, specForSource }
-  from "../src/specs";
+  from "../src/specs/specs";
 import { workspace } from "./helpers";
 
 test("parseLinks classifies Parent/Source and skips fences and images",

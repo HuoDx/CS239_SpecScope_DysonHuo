@@ -4,7 +4,7 @@ Short-lived, independent Pi session: one per active job, at most
 `specScope.maxParallelAnnotators` at once. It never sees the Coder's
 conversation. Model and thinking level come from `specScope.annotator.*`,
 read when the job starts, so changes affect only later jobs. Implementation:
-[`src/src/annotator.ts`](../../src/src/annotator.ts).
+[`src/src/agents/annotator.ts`](../../src/src/agents/annotator.ts).
 
 ## Tools (actual allowlist)
 

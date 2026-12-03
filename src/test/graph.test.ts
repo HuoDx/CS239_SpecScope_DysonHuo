@@ -3,9 +3,10 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildIndex, defaultFocus, SpecDoc, toSpecDoc } from "../src/graph";
-import { parseLinks } from "../src/markdown";
-import { prune } from "../src/prune";
+import { buildIndex, defaultFocus, SpecDoc, toSpecDoc }
+  from "../src/specs/graph";
+import { parseLinks } from "../src/specs/markdown";
+import { prune } from "../src/specs/prune";
 
 function doc(path: string, md: string): SpecDoc {
   return toSpecDoc(path, parseLinks(md));

@@ -18,9 +18,9 @@ exported as an observable JSONL trace.
 - Policies: [policy.md](policy.md) · Tools: [tools.md](tools.md) ·
   Agents: [Coder](agents/coder.md), [Annotator](agents/annotator.md) ·
   Traces: [traces/](../traces/README.md)
-- Design notes: [extension wiring](../src/src/extension.spec.md),
-  [job service](../src/src/jobs.spec.md),
-  [paired view](../src/src/pairedView.spec.md).
+- Design notes: start with [extension wiring](../src/src/extension.spec.md),
+  then follow its [module architecture](../src/src/extension.spec.md#navigate-by-responsibility)
+  to jobs, agents, registry, specifications, viewer, and UI.
 
 Source files and Markdown specs stay authoritative ordinary files. SQLite
 (`.spec-scope/spec-scope.sqlite`, self-gitignored) stores only pair

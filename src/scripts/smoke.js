@@ -12,12 +12,15 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const out = path.join(__dirname, "..", "out", "src");
-const { createAnnotatorRunner } = require(path.join(out, "annotator"));
-const { CoderAgent } = require(path.join(out, "coder"));
-const { openWorkspaceDb } = require(path.join(out, "db"));
-const { JobService } = require(path.join(out, "jobs"));
-const { mappingsOf, recentJobs } = require(path.join(out, "queries"));
-const { exportRun, newRunId, Trace } = require(path.join(out, "trace"));
+const { createAnnotatorRunner } =
+  require(path.join(out, "agents", "annotator"));
+const { CoderAgent } = require(path.join(out, "agents", "coder"));
+const { JobService } = require(path.join(out, "jobs", "jobs"));
+const { openWorkspaceDb } = require(path.join(out, "registry", "db"));
+const { mappingsOf, recentJobs } =
+  require(path.join(out, "registry", "queries"));
+const { exportRun, newRunId, Trace } =
+  require(path.join(out, "registry", "trace"));
 
 const TASK = `In this empty workspace, create:
 1. app.md: a 3-line root spec for a tiny "collections" library.

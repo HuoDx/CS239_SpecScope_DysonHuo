@@ -4,8 +4,8 @@ One persistent Pi session behind the Coder tab, created on the first
 message. Pi owns and persists its transcript (it can be resumed from the Pi
 CLI). Model and thinking level come from `specScope.coder.*`; changes apply
 between turns via `setModel`/`setThinkingLevel`. Implementation:
-[`src/src/coderSession.ts`](../../src/src/coderSession.ts) and
-[`src/src/coder.ts`](../../src/src/coder.ts).
+[`src/src/agents/coderSession.ts`](../../src/src/agents/coderSession.ts) and
+[`src/src/agents/coder.ts`](../../src/src/agents/coder.ts).
 
 ## System prompt (actual layering)
 

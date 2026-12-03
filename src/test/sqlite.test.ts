@@ -7,10 +7,10 @@ import assert from "node:assert/strict";
 import * as path from "node:path";
 import { test } from "node:test";
 import { Worker } from "node:worker_threads";
-import { openDb, openWorkspaceDb } from "../src/db";
-import { countMappings, markAbandoned } from "../src/queries";
+import { openDb, openWorkspaceDb } from "../src/registry/db";
+import { countMappings, markAbandoned } from "../src/registry/queries";
 import { createJob, getJob, insertMapping, publish, setState }
-  from "../src/store";
+  from "../src/registry/store";
 import { gate, harness, pair, until, workspace } from "./helpers";
 
 const REV = { sourceHash: "s", specHash: "p", ancestryHash: "a" };
@@ -23,8 +23,8 @@ test("concurrent writers on separate connections lose no rows", async () => {
     createJob(db, id, `src/${id}.ts`, `src/${id}.spec.md`, REV);
     setState(db, id, "running");
   }
-  const storePath = require.resolve("../src/store");
-  const dbPath = require.resolve("../src/db");
+  const storePath = require.resolve("../src/registry/store");
+  const dbPath = require.resolve("../src/registry/db");
   const code = `
     const { workerData: w } = require("node:worker_threads");
     const db = require(w.dbPath).openDb(w.file);

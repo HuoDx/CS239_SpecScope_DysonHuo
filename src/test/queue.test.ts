@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CoalescingQueue } from "../src/queue";
+import { CoalescingQueue } from "../src/jobs/queue";
 import { gate, until } from "./helpers";
 
 function fixture(k: number) {
