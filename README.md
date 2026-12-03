@@ -15,6 +15,7 @@ files) is new.
 
 | Path | Content |
 |---|---|
+| `policy.md` | Revised policy, the same file as `original-app/policy.md` |
 | `original-app/` | Original app, PolicyWeave input commit `a16c78e` (branch `phase2-original-app`; same tree as `original-app/` at `7a227dc`) |
 | `ported-app/` | Output of PolicyWeave, unedited |
 | `test_cases.json`, `run.py` | 10 scenarios and the original harness |
