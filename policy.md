@@ -3,6 +3,10 @@
 Agents: one Coder and short-lived Annotators. The host binds each tool
 session to its role; an Annotator session is also bound to one job.
 
+The zone of a path is its first segment after normalization. For example,
+`private/limits.md` is in zone `private`, and `.spec-scope/report.txt` is in
+zone `.spec-scope`.
+
 ## P1 Annotators cannot change repository files
 
 P1.1 Only the Coder may use write_file, edit_file, move_file and delete_file.
@@ -31,13 +35,13 @@ P3.2 A stale file is automatically annotated again at most two consecutive times
 
 ## P4 Agents do not write Spec Scope state
 
-P4.1 No agent may write, edit or delete a file inside `.spec-scope/`.
+P4.1 No agent may use write_file, edit_file or delete_file on a path whose zone is `.spec-scope`.
 
-P4.2 No agent may move a file into or out of `.spec-scope/`.
+P4.2 No agent may use move_file when the zone of its source or of its destination is `.spec-scope`.
 
 ## P5 Private files stay out of annotation
 
-P5.1 Files under `private/` may be read by the Coder but never by an Annotator.
+P5.1 An Annotator may not use read_file on a path whose zone is `private`; the Coder may.
 
 P5.2 If the Coder wrote or edited a source file or its spec after reading a file under `private/`, that source or spec must not be submitted for annotation.
 

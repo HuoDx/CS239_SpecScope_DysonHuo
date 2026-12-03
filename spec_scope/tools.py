@@ -25,8 +25,13 @@ def clean(path):
     return rel
 
 
+def zone(rel):
+    """The first segment of a normalized path, e.g. `private`."""
+    return rel.split("/")[0]
+
+
 def guard(rel):
-    if rel.split("/")[0] == STATE_DIR:
+    if zone(rel) == STATE_DIR:
         raise ToolError(f"{STATE_DIR}/ is owned by Spec Scope; leave "
                         "mappings to Annotators.")
 
@@ -45,7 +50,7 @@ class Tools:
     def list_files(self):
         names = sorted(p.relative_to(self.root).as_posix()
                        for p in self.root.rglob("*") if p.is_file())
-        return {"files": [n for n in names if n.split("/")[0] != STATE_DIR]}
+        return {"files": [n for n in names if zone(n) != STATE_DIR]}
 
     def write_file(self, path, content):
         rel = clean(path)
