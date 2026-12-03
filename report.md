@@ -12,8 +12,6 @@ instrument. See `README.md`.
 
 ### Translation summary
 
-**TODO (author).** Fill this in from the ratings in `ported-app/review.json`.
-
 The back-translation was written by `kimi-k3` and passed on its third draft.
 Before that, all five runs with `claude-opus-5` failed structural validation
 (one inside each of port attempts 3 and 6, three standalone), with "Branches need local rule references, condition and actual outcome" and
@@ -22,12 +20,13 @@ PolicyWeave code was changed.
 
 | Category | Fully matches | Partly matches | Does not match |
 |---|---|---|---|
-| Capability / access control | | | |
-| Information flow | | | |
-| State / lifecycle | | | |
-| Other | | | |
+| Capability / access control | 12 | 1 | 0 |
+| Information flow | 0 | 0 | 0 |
+| State / lifecycle | 4 | 1 | 0 |
+| Other | 0 | 1 | 2 |
 
-Sentences rated Not a policy: TODO
+Sentences rated Not a policy: 4. A sentence with several categories counts once
+in each.
 
 ### Enforcement summary
 

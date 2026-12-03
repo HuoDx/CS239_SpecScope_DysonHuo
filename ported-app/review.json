@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "policy_hash": "db50c7794f17feaebde61ddfe756c697a18daae33907c622abb63ae1a9fae0b6",
+  "translation_id": "eeca5c0df099a98e42da083ff66e83ceffe8b459cc52e732bc257a0c7b2e9775",
+  "sentences": [
+    {
+      "sentence_id": "sentence:23:68",
+      "policy_text": "Agents: one Coder and short-lived Annotators.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:69:93",
+      "policy_text": "The host binds each tool",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:94:161",
+      "policy_text": "session to its role; an Annotator session is also bound to one job.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:163:223",
+      "policy_text": "The zone of a path is its first segment after normalization.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:224:236",
+      "policy_text": "For example,",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:237:313",
+      "policy_text": "`private/limits.md` is in zone `private`, and `.spec-scope/report.txt` is in",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:314:333",
+      "policy_text": "zone `.spec-scope`.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:384:461",
+      "policy_text": "P1.1 Only the Coder may use write_file, edit_file, move_file and delete_file.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:463:503",
+      "policy_text": "P1.2 Only the Coder may use submit_file.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:505:568",
+      "policy_text": "P1.3 Only an Annotator may use annotate and finish_annotations.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "Doesn't check that \"Coder cannot use annotate/finish_annotations\" access.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:570:634",
+      "policy_text": "P1.4 Both roles may use list_files and read_file, subject to P5.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:699:776",
+      "policy_text": "P2.1 A submitted job starts queued and becomes running before any annotation.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission",
+        "lifecycle"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:778:830",
+      "policy_text": "The registry, not the policy layer, sets job states.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "Not a policy for agents but for harness implementation - should be irrelevant",
+      "other_category": "harness"
+    },
+    {
+      "sentence_id": "sentence:831:1003",
+      "policy_text": "The policy layer only reads the job's current state and defines no lifecycle transitions, because finishing a job has three possible results (current, stale or superseded).",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1005:1080",
+      "policy_text": "P2.2 annotate is allowed only while the calling Annotator's job is running.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1082:1215",
+      "policy_text": "P2.3 finish_annotations is allowed only while the calling Annotator's job is running, so a finished job can never be published again.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1217:1362",
+      "policy_text": "P2.4 A finished job becomes current only if it is still the newest submission for its source file and the files on disk still match its snapshot.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Doesn't check if the snapshot version matches.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1422:1514",
+      "policy_text": "P3.1 If the files changed since the snapshot, the finished job becomes stale, never current.",
+      "rating": "partially_correct",
+      "categories": [
+        "other"
+      ],
+      "note": "Same as #17 - but I tend to think this is not a problem",
+      "other_category": "Harness"
+    },
+    {
+      "sentence_id": "sentence:1516:1597",
+      "policy_text": "P3.2 A stale file is automatically annotated again at most two consecutive times.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "harness policy",
+      "other_category": "Harness"
+    },
+    {
+      "sentence_id": "sentence:1643:1740",
+      "policy_text": "P4.1 No agent may use write_file, edit_file or delete_file on a path whose zone is `.spec-scope`.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1742:1841",
+      "policy_text": "P4.2 No agent may use move_file when the zone of its source or of its destination is `.spec-scope`.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1887:1976",
+      "policy_text": "P5.1 An Annotator may not use read_file on a path whose zone is `private`; the Coder may.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1978:2134",
+      "policy_text": "P5.2 If the Coder wrote or edited a source file or its spec after reading a file under `private/`, that source or spec must not be submitted for annotation.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2136:2228",
+      "policy_text": "P5.3 Files that the Coder last wrote before reading any private file may still be submitted.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "",
+      "other_category": ""
+    }
+  ]
+}
