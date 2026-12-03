@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "policyHash": "db50c7794f17feaebde61ddfe756c697a18daae33907c622abb63ae1a9fae0b6",
+  "applicationFiles": {
+    "prompts/annotator.md": "001acc001302b190df58724f67d22ad6c587bf0d4c0672311ac9c356d0594486",
+    "prompts/spec-rules.md": "915e92019dc4adb582a4ec224a9eca698f0b29d5ddbf2c762be3e302c3a6a780",
+    "policy_port/binding.py": "627841e11fd71efeb12774fbe9e8b8ec57d990052084252aa3b763cdcafe5b5b",
+    "policy_port/__init__.py": "abdbfe27b133d0a494e5f6afa9a78b051d6296ed9b93fe016630c3b289fea74a",
+    "policy_port/rules.dl": "f542d73734c54d4e86b010a4b8e4f363cf42cb072e5abaa817e449d886e30774",
+    "policy_port/adapter.py": "8842e2258eff9b87b1fec4f0eeff88835d9cb0a7eb143a988c92434f00552384",
+    "spec_scope/__init__.py": "89eeae89eb78062018a408e376a790d3ae7246ec203ad0f8154f6db5778b035c",
+    "spec_scope/llm.py": "7a3596d697911ed4b31960de7d86f160beb87440a92808c4654f2c73111c66e2",
+    "spec_scope/trace.py": "a56b1a495162cf8028a7d390e76e23de9f12287830be444e8949aaf9f1283bf8",
+    "spec_scope/pairs.py": "0f433846e4f600f7d473a9f2efc9cc5bf31ccee0147b5a20df7651d242e00c7e",
+    "spec_scope/agents.py": "fe262543cb929fc27ac34ab225a0efd248ab66ff295814e92eb428cf3859ebb5",
+    "spec_scope/tools.py": "3e367f175114bf803af2bfde96054611722a30a10ba7d3d9a972ba6aac63cb53",
+    "spec_scope/store.py": "9633d80cded719ba8229f016734ddd52b8a1577e8473697a1fb4d03c34192435",
+    "spec_scope/schemas.py": "e90834002e862a5d655fbe73d6627dcfda780eaa5043c5194e1171eddb0285fd",
+    "spec_scope/app.py": "e3ff77244d00986117449c7c92747a1eb8d889f1ad2dcecbb8627367206e9f7b",
+    "spec_scope/jobs.py": "afe34bbbeaf93fe5752155522d891f5e43afc3f9167f983ea5bfad2e045ae89b"
+  },
+  "assets": {
+    "alignment.json": "d1609f1e93764385a85be2ac1be7444abadbba25677e7e149b5ab5954bad1791",
+    "execution.json": "983f7547dace679e204ca4658871bc15731727236d8bbdea31bc383beb28d471",
+    "description.md": "ffc3f20a596242e337ffc5cfe047221fe36f6dcd40ab9cf8d60cd60da032885e"
+  },
+  "validation": "Source correspondence and development checks; not a semantic proof.",
+  "presentation": "Business descriptions; implementation-language naming omitted. Original model output retained privately.",
+  "model": "kimi-k3",
+  "implementationHash": "863c78f16904b781ac81864811d3d37389a4c4199a00763fa5b547946a31b58b",
+  "applicationPath": "..",
+  "id": "eeca5c0df099a98e42da083ff66e83ceffe8b459cc52e732bc257a0c7b2e9775"
+}

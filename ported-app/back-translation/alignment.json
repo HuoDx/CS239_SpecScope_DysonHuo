@@ -1,0 +1,163 @@
+{
+  "links": [
+    {
+      "sentenceId": "sentence:23:68",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:69:93",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:94:161",
+      "procedureIds": [
+        "annotate-running-permission",
+        "finish-annotations-running-permission",
+        "annotate-not-running-deny",
+        "finish-not-running-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:163:223",
+      "procedureIds": [
+        "read-file-private-annotator-deny",
+        "spec-scope-mutation-deny",
+        "spec-scope-move-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:224:236",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:237:313",
+      "procedureIds": [
+        "read-file-private-annotator-deny",
+        "spec-scope-mutation-deny",
+        "spec-scope-move-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:314:333",
+      "procedureIds": [
+        "spec-scope-mutation-deny",
+        "spec-scope-move-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:384:461",
+      "procedureIds": [
+        "write-file-permission",
+        "edit-file-permission",
+        "move-file-permission",
+        "delete-file-permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:463:503",
+      "procedureIds": [
+        "submit-file-permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:505:568",
+      "procedureIds": [
+        "annotate-running-permission",
+        "finish-annotations-running-permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:570:634",
+      "procedureIds": [
+        "list-files-permission",
+        "read-file-permission",
+        "read-file-private-annotator-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:699:776",
+      "procedureIds": [
+        "submit-file-permission",
+        "annotate-running-permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:778:830",
+      "procedureIds": [
+        "annotate-running-permission",
+        "finish-annotations-running-permission",
+        "annotate-not-running-deny",
+        "finish-not-running-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:831:1003",
+      "procedureIds": [
+        "annotate-running-permission",
+        "finish-annotations-running-permission",
+        "annotate-not-running-deny",
+        "finish-not-running-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1005:1080",
+      "procedureIds": [
+        "annotate-running-permission",
+        "annotate-not-running-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1082:1215",
+      "procedureIds": [
+        "finish-annotations-running-permission",
+        "finish-not-running-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1217:1362",
+      "procedureIds": [
+        "finish-annotations-running-permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1422:1514",
+      "procedureIds": [
+        "finish-annotations-running-permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1516:1597",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1643:1740",
+      "procedureIds": [
+        "spec-scope-mutation-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1742:1841",
+      "procedureIds": [
+        "spec-scope-move-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1887:1976",
+      "procedureIds": [
+        "read-file-private-annotator-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1978:2134",
+      "procedureIds": [
+        "submit-file-private-provenance-deny"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2136:2228",
+      "procedureIds": [
+        "submit-file-private-provenance-deny"
+      ]
+    }
+  ]
+}

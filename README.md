@@ -22,8 +22,11 @@ files) is new.
 | `runs/` | 100 original and 100 ported samples |
 | `report.md` | Results and answers |
 
-**Missing:** `ported-app/back-translation/` and `ported-app/review.json`. See
-the translation summary in `report.md`.
+`ported-app/back-translation/` was written by `kimi-k3` with the standalone
+`policyweave back-translate` command, after five runs with `claude-opus-5`
+failed PolicyWeave's format check. The connection was PolicyWeave's `anthropic`
+profile with `baseUrl` set to Moonshot's Anthropic-style API and
+`reasoningEffort: null`. PolicyWeave's code was not changed.
 
 ### Environment
 
@@ -56,7 +59,7 @@ process per scenario.
 | 3 | Checks passed, but the rules omitted P4.2 and P5.1; back-translation failed |
 | 4 | Failed: the frozen rules had ambiguous lifecycle transitions |
 | 5 | Stopped by us: the same ambiguity |
-| 6 | **Used.** Checks passed; back-translation failed. Published with PolicyWeave's own `student.run(reuse=..., back_trans=False)` |
+| 6 | **Used.** Checks passed; its own back-translation failed and was redone with `kimi-k3`. Published with PolicyWeave's own `student.run(reuse=..., back_trans=False)` |
 
 `policy.md` was reworded between attempts 3 and 6. S06 was replaced after a
 one-sample pilot in which the Coder made no tool call. Pilot and trial runs

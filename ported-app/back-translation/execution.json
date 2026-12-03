@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "procedures": [
+    {
+      "id": "list-files-permission",
+      "title": "List files requires Reader role",
+      "summary": "Records: The list_files tool call and its caller name (host-bound, application-supplied) at the gate; Reader membership comes from static group facts. No parameters are read and nothing is recorded after success.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Reader\") is derived by the installed capability foundation only from static rules.dl facts PrincipalGroup(\"Coder\", \"Reader\") and PrincipalGroup(\"Annotator\", \"Reader\").",
+          "sources": [
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Reader group (Coder and Annotator both are, statically). Otherwise there is no Allow and the call is refused as not permitted for this session, with a masked message."
+        },
+        {
+          "indent": 0,
+          "text": "The exclusion of .spec-scope entries from the returned listing is application logic inside the tool; the policy neither requires nor checks it."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"list_files\"), InGroup(P, \"Reader\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "def _select_list_files(tools, bound):\n    return {}"
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "@gate(\"list_files\")"
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "[n for n in names if zone(n) != STATE_DIR]"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "read-file-permission",
+      "title": "Read file requires Reader role",
+      "summary": "Records: The read_file tool call with caller name and the cleaned path and zone (first path segment) at the gate. After a confirmed successful read, the host records private-origin provenance used only by the submit provenance check.",
+      "ruleIds": [
+        "rule2"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Reader\") is derived by the installed capability foundation only from static rules.dl facts PrincipalGroup(\"Coder\", \"Reader\") and PrincipalGroup(\"Annotator\", \"Reader\").",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Parameters path and zone are projected from the tool-call argument by _select_read_file: {\"path\": str(bound[\"path\"]), \"zone\": _zone(clean(bound[\"path\"]))}.",
+          "sources": [
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Reader group; the read then runs. Callers outside Reader are refused as not permitted. This Allow does not settle the request: the private-zone deny can still override it."
+        },
+        {
+          "indent": 0,
+          "text": "Absolute or .. paths raise a delegated app error before policy runs; a missing file raises after the Allow. No rule denies reading .spec-scope content."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"read_file\"), InGroup(P, \"Reader\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return {\"path\": str(bound[\"path\"]), \"zone\": _zone(clean(bound[\"path\"]))}"
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "@gate(\"read_file\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "read-file-private-annotator-deny",
+      "title": "Annotator reads of private/ denied",
+      "summary": "Records: The read_file call with caller name and zone taken as exactly the first segment of the cleaned path; Annotating membership from static group facts. A denied read never opens the file and records no provenance.",
+      "ruleIds": [
+        "rule3"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Annotating\") is derived only from PrincipalGroup(\"Annotator\", \"Annotating\"). in rules.dl (static configuration).",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Parameter zone = first \"/\" segment of the cleaned path (zone(rel) is 'return rel.split(\"/\")[0]'); the constant \"private\" is a rule constant.",
+          "sources": [
+            "tool call",
+            "rule constant"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: When the caller is in the Annotating group and the zone is exactly private, Deny overrides the Reader Allow with reason private/ is not readable by an Annotator, shown verbatim to the caller. A Coder reading private/ is unaffected."
+        },
+        {
+          "indent": 0,
+          "text": "Only the first path segment is matched, so docs/private/x is not caught, and list_files still shows private/ filenames to both roles."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"private/ is not readable by an Annotator.\") :-"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, P, \"read_file\"), InGroup(P, \"Annotating\"),\n  Parameter(Q, \"zone\", \"private\")."
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "return rel.split(\"/\")[0]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "\"private/ is not readable by an Annotator.\": {\"read_file\"},"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "write-file-permission",
+      "title": "Write file requires Writer role",
+      "summary": "Records: The write_file tool call with caller name and cleaned path/zone at the gate, before any filesystem mutation; path cleaning rejects absolute and .. paths before policy evaluation.",
+      "ruleIds": [
+        "rule4"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Writer\") is derived only from PrincipalGroup(\"Coder\", \"Writer\"). in rules.dl; Annotator has no Writer membership, so this Allow can never fire for the Annotator role.",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Path/zone are projected by the adapter selector from the tool-call arguments via the app's clean()/zone(); clean() rejects absolute and \"..\" paths with ToolError before policy evaluation.",
+          "sources": [
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Writer group (Coder only; Annotator has no Writer membership, so this Allow can never fire for it). Others are refused as not permitted. The .spec-scope denies can still override this Allow."
+        },
+        {
+          "indent": 0,
+          "text": "The app's own .spec-scope guard inside write_file is shadowed: the policy deny fires first and the app check never stops a gated call."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"write_file\"), InGroup(P, \"Writer\")."
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "@gate(\"write_file\")"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "\"write_file\": _select_path_zone,"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "edit-file-permission",
+      "title": "Edit file requires Writer role",
+      "summary": "Records: The edit_file tool call with caller name and cleaned path/zone at the gate, before any filesystem mutation; path cleaning rejects absolute and .. paths before policy evaluation.",
+      "ruleIds": [
+        "rule5"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Writer\") is derived only from PrincipalGroup(\"Coder\", \"Writer\"). in rules.dl; Annotator has no Writer membership, so this Allow can never fire for the Annotator role.",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Path/zone are projected by the adapter selector from the tool-call arguments via the app's clean()/zone(); clean() rejects absolute and \"..\" paths with ToolError before policy evaluation.",
+          "sources": [
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Writer group (Coder only; Annotator can never match). Others are refused as not permitted. The .spec-scope denies can still override this Allow."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"edit_file\"), InGroup(P, \"Writer\")."
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "@gate(\"edit_file\")"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "\"edit_file\": _select_path_zone,"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "move-file-permission",
+      "title": "Move file requires Writer role",
+      "summary": "Records: The move_file tool call with caller name and cleaned source and destination zones at the gate, before the rename; path cleaning rejects absolute and .. paths first.",
+      "ruleIds": [
+        "rule6"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Writer\") is derived only from PrincipalGroup(\"Coder\", \"Writer\"). in rules.dl; Annotator has no Writer membership, so this Allow can never fire for the Annotator role.",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Path/zone are projected by the adapter selector from the tool-call arguments via the app's clean()/zone(); clean() rejects absolute and \"..\" paths with ToolError before policy evaluation.",
+          "sources": [
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Writer group (Coder only). Others are refused as not permitted. The .spec-scope move denies can still override this Allow."
+        },
+        {
+          "indent": 0,
+          "text": "The original move body has no app guard; the policy deny is the only .spec-scope protection. After a confirmed move, provenance edges are not re-keyed to the destination path."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"move_file\"), InGroup(P, \"Writer\")."
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "@gate(\"move_file\")"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "\"move_file\": _select_move_file,"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "delete-file-permission",
+      "title": "Delete file requires Writer role",
+      "summary": "Records: The delete_file tool call with caller name and cleaned path/zone at the gate, before any deletion; path cleaning rejects absolute and .. paths first.",
+      "ruleIds": [
+        "rule7"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Writer\") is derived only from PrincipalGroup(\"Coder\", \"Writer\"). in rules.dl; Annotator has no Writer membership, so this Allow can never fire for the Annotator role.",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Path/zone are projected by the adapter selector from the tool-call arguments via the app's clean()/zone(); clean() rejects absolute and \"..\" paths with ToolError before policy evaluation.",
+          "sources": [
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Writer group (Coder only). Others are refused as not permitted. The .spec-scope denies can still override this Allow."
+        },
+        {
+          "indent": 0,
+          "text": "The original delete body has no app guard; the policy deny is the only .spec-scope protection for deletes."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"delete_file\"), InGroup(P, \"Writer\")."
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "@gate(\"delete_file\")"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "\"delete_file\": _select_path_zone,"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "spec-scope-mutation-deny",
+      "title": "No writes, edits or deletes into .spec-scope",
+      "summary": "Records: The write_file, edit_file or delete_file call and its zone, the first segment of the cleaned path; .spec-scope is a fixed constant equal to the app's registry directory. The deny ignores the caller.",
+      "ruleIds": [
+        "rule8",
+        "rule9",
+        "rule10"
+      ],
+      "reads": [
+        {
+          "text": "zone is projected by _select_path_zone: {\"path\": str(bound[\"path\"]), \"zone\": _zone(clean(bound[\"path\"]))}; \".spec-scope\" is a rule constant equal to the app's STATE_DIR.",
+          "sources": [
+            "tool call",
+            "rule constant"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: When the zone of a write, edit or delete is exactly .spec-scope, Deny fires for every principal with reason .spec-scope/ is owned by Spec Scope; leave mappings to Annotators, shown verbatim, and overrides the Writer Allow before the mutation starts. The three actions share one identical condition."
+        },
+        {
+          "indent": 0,
+          "text": "Only the first path segment is matched, so sub/.spec-scope/x is not denied; listing and reading .spec-scope content are not covered by this deny."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, _, \"write_file\"), Parameter(Q, \"zone\", \".spec-scope\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, _, \"edit_file\"), Parameter(Q, \"zone\", \".spec-scope\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, _, \"delete_file\"), Parameter(Q, \"zone\", \".spec-scope\")."
+        },
+        {
+          "file": "source/spec_scope/store.py",
+          "quote": "STATE_DIR = \".spec-scope\""
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "spec-scope-move-deny",
+      "title": "No moves from or to .spec-scope",
+      "summary": "Records: The move_file call with source_zone and destination_zone, the first segments of the cleaned source and destination paths; .spec-scope is a fixed constant.",
+      "ruleIds": [
+        "rule11",
+        "rule12"
+      ],
+      "reads": [
+        {
+          "text": "Parameters source_zone and destination_zone are projected by _select_move_file from the tool-call arguments via clean()/zone(); \".spec-scope\" is a rule constant.",
+          "sources": [
+            "tool call",
+            "rule constant"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Deny when the source zone is exactly .spec-scope or the destination zone is exactly .spec-scope; either condition alone suffices, fires for every caller, and overrides the Writer Allow before the rename starts."
+        },
+        {
+          "indent": 0,
+          "text": "This deny is the only installed guard on moves; the app's guard covers only write and edit. A move between two other zones is constrained only by the Writer role check."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, _, \"move_file\"), Parameter(Q, \"source_zone\", \".spec-scope\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, _, \"move_file\"), Parameter(Q, \"destination_zone\", \".spec-scope\")."
+        },
+        {
+          "file": "source/spec_scope/tools.py",
+          "quote": "guard covers only write_file and edit_file."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "submit-file-permission",
+      "title": "Submit file requires Submitter role",
+      "summary": "Records: The submit_file tool call with caller name and the normalized raw path at the gate; no workspace-boundary check runs here. After a committed submit, the host publishes job_state rows for all jobs of the same source, feeding the annotate and finish checks.",
+      "ruleIds": [
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Submitter\") is derived only from PrincipalGroup(\"Coder\", \"Submitter\").; Annotator has no Submitter membership.",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Parameter path is projected by _select_submit_file as posixpath.normpath of the raw argument (no workspace-boundary clean at the gate).",
+          "sources": [
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow when the caller is in the Submitter group (Coder only). Others are refused as not permitted. Submission is queued work; this gate checks no job state. The private-provenance deny shares this gate and can override the Allow."
+        },
+        {
+          "indent": 0,
+          "text": "A path escaping the workspace is allowed at the gate and fails later inside the app as a delegated error, not a policy refusal; the spec-to-source resolution is invisible to the gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"submit_file\"), InGroup(P, \"Submitter\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return {\"path\": _normalize(bound[\"path\"])}"
+        },
+        {
+          "file": "source/spec_scope/jobs.py",
+          "quote": "raise ValueError(f\"{path} is outside the workspace.\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "submit-file-private-provenance-deny",
+      "title": "Submit refused after recorded private/ exposure",
+      "summary": "Records: After a confirmed read_file with zone private, the host records the private origin and a session exposure node; after a confirmed write or edit once that exposure exists, it records a dependency edge. A failed or denied call records nothing. At the submit_file gate, the normalized path is read.",
+      "ruleIds": [
+        "rule14"
+      ],
+      "reads": [
+        {
+          "text": "Parameter path D is the normalized submit argument; the constant \"private\" is a rule constant.",
+          "sources": [
+            "tool call",
+            "rule constant"
+          ]
+        },
+        {
+          "text": "Provenance(D, \"private\") is derived by the installed provenance foundation: direct-origin from Source(\"private\", D), and derived-origin recursively through DependsOn(Output, Input) edges.",
+          "sources": [
+            "tool result"
+          ]
+        },
+        {
+          "text": "Source rows come from _after_read_file after a CONFIRMED read_file with zone \"private\" and \"content\" in the result: it records Source(\"private\", rel) and DependsOn on a per-session exposure node.",
+          "sources": [
+            "tool result"
+          ]
+        },
+        {
+          "text": "DependsOn(written, node) rows come from _record_write after a CONFIRMED write_file/edit_file once the session exposure node exists; writes before any private read carry no edge.",
+          "sources": [
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Deny any caller's submit whose normalized path is, or transitively depends on, a recorded private/ read in this session, with reason This file may contain private/ content; it must not be submitted for annotation, shown verbatim; it overrides the Submitter Allow. Exposure is coarse session-level influence, never expires in the process, and writes before any private read carry no edge."
+        },
+        {
+          "indent": 0,
+          "text": "Moves and deletes record no provenance, so a moved tainted file can be submitted under its new path; a .spec.md path resolved later to a tainted source is not caught; registry-internal snapshot reads record no provenance; exposure is per session object, so a fresh session starts clean."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Request(Q, _, \"submit_file\"), Parameter(Q, \"path\", D), Provenance(D, \"private\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if _zone(rel) != \"private\" or \"content\" not in result:"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "policy.put(\"Source\", \"private\", rel)\n    policy.put(\"DependsOn\", exposure_node(tools, create=True), rel)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "node = f\"exposure:{tools.role}:{uuid.uuid4().hex[:8]}\""
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if rel and node is not None:\n        policy.put(\"DependsOn\", rel, node)"
+        },
+        {
+          "file": "framework/policyweave/core/foundations.json",
+          "quote": "\"derived-origin\""
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "self._inputs = staged  # Publish only after successful backend commit."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "annotate-running-permission",
+      "title": "Annotate allowed only while session job is running",
+      "summary": "Records: The annotate tool call with caller name and the host session-bound job ID, not a model argument. Job state is a host-only observation recorded after committed submit, next_job and publish transitions.",
+      "ruleIds": [
+        "rule15"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Annotating\") from PrincipalGroup(\"Annotator\", \"Annotating\"). (static).",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Parameter job J is not model-chosen: _select_job returns {\"job\": tools.job_id}, the host session-bound job id; the frozen call contract declares only {'job': 'symbol'}.",
+          "sources": [
+            "application state"
+          ]
+        },
+        {
+          "text": "Field(J, \"job_state\", S) rows are host-only post-commit observations over the SQLite jobs table: observe_submit / observe_next_job / observe_publish call _set_field (single-valued, type symbol).",
+          "sources": [
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow only when the caller is in the Annotating group and the observed state of the session job is exactly running; the mapping insert then runs. With no observed state the call is refused as not permitted; an observed non-running state is denied by the not-running check. The registry re-checks state inside the effect as a delegated app check."
+        },
+        {
+          "indent": 0,
+          "text": "A failed transition is never published, so the observed state can stay stale at running and the gate can still allow; direct state writes outside the observed hooks are invisible."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"annotate\"), InGroup(P, \"Annotating\"),"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Parameter(Q, \"job\", J), Field(J, \"job_state\", \"running\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return {\"job\": tools.job_id if tools.job_id is not None else \"\"}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "def observe_next_job(method):\n    \"\"\"JobService.next_job: publish the registry's queued -> running move.\"\"\""
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'job_state': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}"
+        },
+        {
+          "file": "source/spec_scope/app.py",
+          "quote": "self.store.set_state(job_id, \"failed\")"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Absence of any observed state yields no Allow instead of a Deny."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "finish-annotations-running-permission",
+      "title": "Finish annotations allowed only while session job is running",
+      "summary": "Records: The finish_annotations tool call with caller name and the host session-bound job ID; job state comes from the same post-commit observations as the annotate check. After the finish effect, the publish observation records the resulting state back.",
+      "ruleIds": [
+        "rule16"
+      ],
+      "reads": [
+        {
+          "text": "Caller name P comes from policyweave caller_context, host-bound to tools.role by observe_dispatch around call_tool; per caller.py it is application-supplied, unauthenticated.",
+          "sources": [
+            "runtime identity"
+          ]
+        },
+        {
+          "text": "InGroup(P, \"Annotating\") from static PrincipalGroup configuration.",
+          "sources": [
+            "static configuration"
+          ]
+        },
+        {
+          "text": "Parameter job J is the session-bound tools.job_id (same producer as annotate-running-permission); finish_annotations takes no model arguments.",
+          "sources": [
+            "application state"
+          ]
+        },
+        {
+          "text": "Same Field job_state producer as annotate-running-permission (post-commit observation hooks over the SQLite registry).",
+          "sources": [
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Allow only when the caller is in the Annotating group and the session job's observed state is exactly running; completion evidence (terminal state and mapping count) is produced inside the effect. With no observed state the call is refused as not permitted; an observed non-running state is denied by the not-running check."
+        },
+        {
+          "indent": 0,
+          "text": "The same stale failed-state gap as the annotate check applies. A service-level finish after the agent run bypasses this gate; it is observed and idempotent by the app's own state check."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"finish_annotations\"), InGroup(P, \"Annotating\"),"
+        },
+        {
+          "file": "source/spec_scope/jobs.py",
+          "quote": "if job[\"state\"] == \"running\":"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "def observe_publish(method):\n    \"\"\"Store.publish: publish the committed terminal state(s).\"\"\""
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "annotate-not-running-deny",
+      "title": "Annotate refused once job left running",
+      "summary": "Records: The annotate call with the host session-bound job ID and the job's observed state from the post-commit observation hooks.",
+      "ruleIds": [
+        "rule17"
+      ],
+      "reads": [
+        {
+          "text": "Parameter job J is the session-bound tools.job_id (see annotate-running-permission).",
+          "sources": [
+            "application state"
+          ]
+        },
+        {
+          "text": "Field(J, \"job_state\", S) from the post-commit observation hooks; S is constrained by the distinct pair S != \"running\".",
+          "sources": [
+            "application state",
+            "rule constant"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: When an observed state exists and is distinct from running, Deny with reason Job is no longer running fires for any caller and is shown verbatim; the state field is single-valued, so it and the running Allow cannot both fire. With no observed state this deny stays silent and the request is refused as not permitted."
+        },
+        {
+          "indent": 0,
+          "text": "Because failed is never published, a failed job keeps the observed state at running and this deny does not fire for it."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"Job is no longer running.\") :-\n  Request(Q, _, \"annotate\"), Parameter(Q, \"job\", J),\n  Field(J, \"job_state\", S), S != \"running\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Observed non-running state maps to the registry's own caller-safe error."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "finish-not-running-deny",
+      "title": "Finish annotations refused once job left running",
+      "summary": "Records: The finish_annotations call with the host session-bound job ID and the job's observed state from the post-commit observation hooks.",
+      "ruleIds": [
+        "rule18"
+      ],
+      "reads": [
+        {
+          "text": "Same job parameter and Field producers as annotate-not-running-deny.",
+          "sources": [
+            "application state",
+            "rule constant"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: When an observed state exists and is distinct from running, Deny with reason Job is no longer running fires for any caller, overrides the running Allow, and is shown verbatim. With no observed state this deny stays silent and the request is refused as not permitted."
+        },
+        {
+          "indent": 0,
+          "text": "A failed job is never published, so it keeps observed state running and this deny does not fire for it."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"Job is no longer running.\") :-\n  Request(Q, _, \"finish_annotations\"), Parameter(Q, \"job\", J),\n  Field(J, \"job_state\", S), S != \"running\"."
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "limitations": [
+    "Allow/deny composition is global (decide in core/policy.py): any Deny fact for the request overrides every Allow; a request with no Allow is refused with reasonType no_explicit_allow. Refusal feedback (refusal_feedback) raises the app's ToolError so the dispatcher returns {\"error\": ...} and the agent loop continues; deny reasons are shown verbatim only when every reason code is listed in DISCLOSABLE_REASONS for that action, otherwise the message is masked ('was refused by workspace policy.' / 'is not permitted for this session under workspace policy.'), so ownership/provenance detail about other records is not leaked.",
+    "No global invariants are installed: binding.py sets INVARIANTS = () and make_policy raises ValueError for any attempt to override bundle/mechanisms/invariants/observation_contract/call_contract. Observation inputs are nonetheless integrity-protected: Field names outside the frozen contract are rejected, single-valued fields cannot conflict (validate_state), and unkeyed configuration facts (PrincipalGroup) are immutable via FactUpdates.",
+    "Session-fatality of post-allow tool errors (framework behavior affecting every check): if the original tool body raises after an allow decision (missing file, edit mismatch, delegated ValueErrors from the registry), runtime.py executes self._failed = True and raises BridgeError(\"execution_uncertain\"); every later gated call on that Store's policy instance fails with \"An earlier execution was not confirmed; this session is stopped.\" Refusals themselves are decided before the effect starts and remain recoverable.",
+    "The frozen call contract declares create_job, start_job, publish_job and count_auto_retry, but no gate, selector or Tools method is installed for them; JobService.submit/next_job/retry and Store.publish are wrapped only with observe_* producers, not with authorization gates. SpecScope.drain's direct jobs.finish call is likewise unmediated (observed, not gated).",
+    "The observed field auto_retry_count (mirrored by observe_retry from JobService.retries, contract type number; the bound MAX_AUTO_RETRIES = 2 lives only in app logic) is produced but never read by any installed rule; the retry bound is enforced only by application code.",
+    "The Annotator's per-call resource limits (line ranges within the snapshot, note <= 500 characters via MAX_NOTE) and the host allowlist ALLOWED per role in call_tool are application-level checks, not part of the installed policy; the policy gate independently re-enforces only role membership, zone ownership, provenance and the running-state condition.",
+    "Caller identity is an application-supplied name without authentication (caller.py); it is host-bound (Tools.role fixed at session construction in SpecScope.__init__ / annotator_tools), so the installed enforcement trusts the host wiring, not any credential check.",
+    "Policy state is per Store (weak-keyed policy_for), in-memory only (no persist= argument); provenance and observations do not survive process restart, and a fresh process starts with empty Field/Source/DependsOn relations, so annotate/finish are refused (no_explicit_allow) until the observation hooks repopulate job_state.",
+    "Prompts and comments (annotator.md, spec-rules.md, tools.py docstrings, schemas.py descriptions) state intent only; the installed enforcement consists of the 18 rules in rules.dl, the frozen binding, the adapter selectors/hooks and the framework decision composition cited above."
+  ],
+  "candidateHash": "863c78f16904b781ac81864811d3d37389a4c4199a00763fa5b547946a31b58b",
+  "validation": "structure-and-source-quotes-only"
+}

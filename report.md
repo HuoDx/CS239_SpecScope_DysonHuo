@@ -1,4 +1,4 @@
-- [ ] I consent to my responses being used for research purposes.
+- [x] I consent to my responses being used for research purposes.
 
 # Phase 2 report: Spec Scope with PolicyWeave
 
@@ -12,10 +12,11 @@ instrument. See `README.md`.
 
 ### Translation summary
 
-**TODO (author).** Needs the ratings in `ported-app/review.json`, which does
-not exist yet. PolicyWeave's back-translation failed structural validation in
-all five runs (one inside each of port attempts 3 and 6, three standalone),
-with "Branches need local rule references, condition and actual outcome" and
+**TODO (author).** Fill this in from the ratings in `ported-app/review.json`.
+
+The back-translation was written by `kimi-k3` and passed on its third draft.
+Before that, all five runs with `claude-opus-5` failed structural validation
+(one inside each of port attempts 3 and 6, three standalone), with "Branches need local rule references, condition and actual outcome" and
 "Return limitations / unresolvedInputs as a bounded string array". No
 PolicyWeave code was changed.
 
